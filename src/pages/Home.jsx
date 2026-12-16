@@ -26,7 +26,7 @@ function Hero() {
   return (
     <section className="hero">
       <div className="wrap hero-grid">
-        <div>
+        <div className="hero-copy">
           <p className="eyebrow">Portfolio · {profile.location.split(' · ')[0]}</p>
           <h1 className="title-stack">
             <span className="script">Riham Awol</span>
@@ -35,12 +35,10 @@ function Hero() {
           <p className="role-line">Software Developer · Web &amp; Mobile Applications</p>
           <p className="stack-line">{profile.subtitle}</p>
           <p className="lead">{profile.hero}</p>
-          <div className="btn-row">
-            <Link className="btn blue" to="/work">View my work <Icon name="arrow" size={16} /></Link>
-            <Link className="btn outline" to="/web">Web applications</Link>
-            <Link className="btn outline" to="/mobile">Mobile applications</Link>
-          </div>
-          <div className="btn-row" style={{ marginTop: 12 }}>
+          <div className="hero-ctas">
+            <Link className="btn blue cta-main" to="/work">View my work <Icon name="arrow" size={16} /></Link>
+            <Link className="btn outline" to="/web">Web apps</Link>
+            <Link className="btn outline" to="/mobile">Mobile apps</Link>
             <a className="btn outline" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
             <Link className="btn outline" to="/contact">Contact me <Icon name="mail" size={16} /></Link>
           </div>

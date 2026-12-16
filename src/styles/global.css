@@ -180,14 +180,28 @@ button.tag:hover, .tag.on { background: var(--ink); color: var(--paper); border-
   .nav .btn { margin: 14px 0 0; border-radius: 999px; border-bottom: 0; }
 }
 
-/* ---------- Hero ---------- */
-.hero { padding: 56px 0 72px; overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-.hero h1 .script { font-size: clamp(56px, 7.4vw, 104px); margin-bottom: -.38em; margin-left: .1em; }
-.hero h1 .display { display: block; }
-.hero .role-line { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: clamp(15px, 1.5vw, 18px); margin: 22px 0 4px; }
-.hero .stack-line { font-family: var(--mono); font-size: 13px; color: var(--gray-ink); margin: 0 0 18px; }
-.hero .lead { margin: 0 0 28px; }
+/* ---------- Hero ----------
+   One screen tall (viewport minus the 68px header). Type and portrait scale with
+   both width and height so nothing is cut off on short laptop screens or phones. */
+.hero {
+  --hero-h: calc(100svh - 68px);
+  min-height: var(--hero-h);
+  display: flex; align-items: center;
+  padding: clamp(16px, 4vh, 48px) 0;
+  overflow: hidden;
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 56px); align-items: center; position: relative; }
+.hero .eyebrow { margin-bottom: clamp(4px, 1.4vh, 14px); }
+.hero h1 .script { font-size: clamp(40px, min(7vw, 10.5vh), 100px); margin-bottom: -.36em; margin-left: .1em; }
+.hero h1 .display { display: block; font-size: clamp(56px, min(10.6vw, 16.5vh), 150px); }
+.hero .role-line { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: clamp(13px, min(1.4vw, 2.2vh), 18px); margin: clamp(10px, 2.4vh, 22px) 0 2px; }
+.hero .stack-line { font-family: var(--mono); font-size: clamp(11px, 1.6vh, 13px); color: var(--gray-ink); margin: 0 0 clamp(8px, 1.8vh, 16px); }
+.hero .lead { font-size: clamp(15px, min(1.45vw, 2.3vh), 19px); margin: 0 0 clamp(14px, 3vh, 28px); max-width: 56ch; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-ctas .btn { padding: clamp(9px, 1.4vh, 13px) 18px; font-size: 12.5px; }
+.hero .socials { margin-top: clamp(12px, 2.6vh, 26px); }
+.hero .socials a { width: 40px; height: 40px; }
+
 .socials { display: flex; gap: 10px; margin-top: 26px; }
 .socials a {
   width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
@@ -198,6 +212,7 @@ button.tag:hover, .tag.on { background: var(--ink); color: var(--paper); border-
 .dark .socials a:hover { background: var(--paper); color: var(--ink); }
 
 .portrait { position: relative; justify-self: center; width: min(400px, 100%); padding: 40px 30px 20px; }
+.hero .portrait { width: min(380px, 100%, calc((var(--hero-h) - 130px) * .8)); padding: 30px 26px 18px; }
 .arch {
   position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px;
   background: linear-gradient(180deg, var(--blue-soft), #cfd8fb);
@@ -552,7 +567,7 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .hero-grid, .intro-grid, .feature, .cs-hero, .contact-grid, .toolkit, .mobile-hero { grid-template-columns: 1fr; }
+  .intro-grid, .feature, .cs-hero, .contact-grid, .toolkit, .mobile-hero { grid-template-columns: 1fr; }
   .feature.flip .feature-media { order: 0; }
   .cs-layout { grid-template-columns: 1fr; }
   .toc { display: none; }
@@ -614,3 +629,28 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 .cv-skills dt { font-weight: 700; }
 .cv-skills dd { margin: 0; }
 @media print { body { background: #fff; } .cv { padding: 0; } }
+
+/* Hero on tablets and phones: text first, the portrait becomes a small arch beside the name */
+@media (max-width: 999px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero .portrait { position: absolute; top: 0; right: 0; width: clamp(84px, 22vw, 150px); padding: 0; }
+  .hero .portrait .arch { border-width: 1.5px; }
+  .hero .file, .hero .cursor, .hero .name-tag { display: none; }
+  .hero .eyebrow { padding-right: calc(clamp(84px, 22vw, 150px) + 12px); }
+  .hero h1 { padding-right: calc(clamp(84px, 22vw, 150px) + 8px); }
+  .hero h1 .display { font-size: clamp(48px, min(14.5vw, 11vh), 116px); }
+  .hero h1 .script { font-size: clamp(40px, min(11vw, 7vh), 80px); }
+  .hero .role-line { font-size: clamp(13px, 3.4vw, 17px); }
+  .hero .lead { font-size: clamp(15px, 3.9vw, 18px); }
+}
+@media (max-width: 560px) {
+  .hero { align-items: flex-start; padding-top: clamp(14px, 3vh, 28px); }
+  .hero .stack-line { display: none; }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-ctas .btn { padding: 11px 10px; font-size: 12px; }
+  .hero-ctas .cta-main { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .hero .lead { font-size: 14.5px; line-height: 1.5; }
+  .hero .socials { display: none; }
+}
