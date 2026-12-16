@@ -60,4 +60,10 @@ export const STEP_ICONS = {
   Disguise: 'calc', Report: 'edit', Triage: 'shield', Support: 'heart',
   Upload: 'upload', Extract: 'scan', Audit: 'list',
   Discover: 'search', Book: 'calendar', Settle: 'wallet',
+  Test: 'list', Fix: 'code', Retest: 'check', Release: 'rocket',
+  Match: 'heart', Chat: 'mail',
+  Sell: 'cart', Stock: 'db', Collect: 'wallet',
+  List: 'edit', Shop: 'cart', Split: 'layers', Track: 'truck',
+  Source: 'truck', Process: 'bolt', Check: 'shield', Trace: 'search',
+  Give: 'heart', Show: 'eye', Involve: 'globe',
 };

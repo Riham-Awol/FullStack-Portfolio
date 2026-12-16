@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { Browser, ExternalLink, Reveal, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
-import { projects, moreProjects } from '../data/projects.js';
+import { Browser, ExternalLink, Reveal, Showcase, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
+import { projects } from '../data/projects.js';
 import { ProjectGrid } from './Work.jsx';
 
 export default function Web() {
@@ -23,6 +23,7 @@ export default function Web() {
             <Reveal key={p.slug} className={`feature ${i % 2 ? 'flip' : ''}`}>
               <div>
                 <span className="pill">{String(i + 1).padStart(2, '0')} · {p.category}</span>
+                {p.client && <span className="pill paid" style={{ marginLeft: 8 }}>Paid client project</span>}
                 <h2 className="title-stack"><span className="script">{p.script}</span><span className="display md">{p.name}</span></h2>
                 <p style={{ margin: '16px 0' }}>{p.summary}</p>
                 <h4>Key features</h4>
@@ -37,7 +38,7 @@ export default function Web() {
                 </div>
               </div>
               <div className="feature-media">
-                <Browser src={p.gallery[p.gallery.length > 1 ? 1 : 0].src} alt={`${p.name}: ${p.gallery[p.gallery.length > 1 ? 1 : 0].caption}`} url={p.liveUrl} caption={p.gallery[p.gallery.length > 1 ? 1 : 0].caption} />
+                {p.showcase ? <Showcase src={p.showcase} alt={`${p.name} on desktop and phone`} /> : <Browser src={p.gallery[p.gallery.length > 1 ? 1 : 0].src} alt={`${p.name}: ${p.gallery[p.gallery.length > 1 ? 1 : 0].caption}`} url={p.liveUrl} caption={p.gallery[p.gallery.length > 1 ? 1 : 0].caption} />}
               </div>
             </Reveal>
           ))}
@@ -47,21 +48,7 @@ export default function Web() {
       <section className="section alt">
         <div className="wrap">
           <TitleStack script="Browse &" size="md">Filter</TitleStack>
-          <ProjectGrid base={web} showMobile={false} />
-          <h3 className="h-sub" style={{ marginTop: 64 }}>More web projects</h3>
-          <div className="gallery">
-            {moreProjects.map((p) => (
-              <figure key={p.name}>
-                <div className="shot"><img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /></div>
-                <p className="client">{p.name}</p>
-                <p className="client-sub">{p.summary}</p>
-                <div className="links">
-                  {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live ↗</a>}
-                  <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-              </figure>
-            ))}
-          </div>
+          <ProjectGrid base={web} />
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Reveal, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
-import { projects, mobileProjects } from '../data/projects.js';
+import { projects, clientProjects } from '../data/projects.js';
 import { profile, experience, additionalExperience, education, skills, process } from '../data/profile.js';
 
 function Head({ crumb, script, title, lead }) {
@@ -18,7 +18,7 @@ function Head({ crumb, script, title, lead }) {
 
 export function Skills() {
   usePageMeta('Technical skills', 'Technologies Riham Awol uses in completed projects: React, Next.js, Node.js, Express, PostgreSQL, MySQL, Prisma, Flutter and more.');
-  const all = [...projects, ...mobileProjects];
+  const all = projects;
   const usedIn = (t) => all.filter((p) => Object.values(p.stack).flat().some((s) => s.toLowerCase().includes(t.toLowerCase().split(' ')[0]))).map((p) => p.name);
   return (
     <>
@@ -98,12 +98,23 @@ export function Experience() {
             ))}
           </div>
 
+          <div style={{ marginTop: 56 }}><span className="pill paid">Paid client projects</span></div>
+          <div className="job soft" style={{ marginTop: 24 }}>
+            <div><div className="when">Freelance</div><div className="kicker" style={{ marginTop: 6 }}>Paid client work</div></div>
+            <div>
+              <h3>Web & mobile products for clients</h3>
+              <ul className="ticks" style={{ marginTop: 10 }}>
+                {clientProjects.map((p) => <li key={p.slug}><Link to={`/projects/${p.slug}`}><b>{p.name}</b></Link>{p.clientName !== p.name && ` (${p.clientName})`}: {p.category}</li>)}
+              </ul>
+            </div>
+          </div>
+
           <div style={{ marginTop: 56 }}><span className="pill lav">Independent projects</span></div>
           <div className="job soft" style={{ marginTop: 24 }}>
             <div><div className="when">Ongoing</div><div className="kicker" style={{ marginTop: 6 }}>Self-directed</div></div>
             <div>
               <h3>Full-stack & mobile products</h3>
-              <p style={{ marginTop: 6 }}>I designed and built {projects.length} featured applications end to end: SaaS platforms, e-commerce, AI tools and a fintech verification system. These are my own projects, not client work. I also built Mawaddah, a mobile-first matrimonial platform, as a paid freelance client project.</p>
+              <p style={{ marginTop: 6 }}>I designed and built {projects.length - clientProjects.length} applications of my own end to end: SaaS platforms, e-commerce, AI tools, a fintech verification system, a marketplace, an ERP and a community website.</p>
               <Link className="link-arrow" to="/work">View projects →</Link>
             </div>
           </div>

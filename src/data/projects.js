@@ -12,6 +12,7 @@ export const FILTERS = [
   { id: 'fullstack', label: 'Full-stack systems' },
   { id: 'saas', label: 'SaaS platforms' },
   { id: 'ai', label: 'AI applications' },
+  { id: 'client', label: 'Paid client work' },
 ];
 
 export const projects = [
@@ -645,89 +646,382 @@ export const projects = [
   },
 ];
 
-export const mobileProjects = [
-  {
-    slug: 'mawaddah',
-    name: 'Mawaddah',
-    kind: 'Mobile-first web app',
-    category: 'Bilingual matrimonial platform · freelance client project',
-    summary:
-      'A bilingual (English / Amharic) matrimonial platform that runs several matrimonial sites from one deployment, each with its own members, matchmakers and admin. It is a responsive web app designed for phones first, not a native app.',
-    liveUrl: 'https://matrimonial-website-woad.vercel.app',
-    repoUrl: null,
-    repoNote: 'Client project: the repository is private.',
-    status: 'Live: paid freelance client project',
-    cover: './img/responsive/mawaddah-phone.webp',
-    showcase: './img/responsive/mawaddah.webp',
-    screens: [
-      { src: './img/responsive/mawaddah-phone.webp', caption: 'Home page on a phone (390 px)' },
-      { src: './img/responsive/mawaddah-tablet.webp', caption: 'Home page on a tablet (768 px)' },
-    ],
-    stack: {
-      Frontend: ['React', 'Vite', 'React Router', 'Responsive CSS'],
-      Backend: ['Node.js', 'Express', 'WebSocket (ws)', 'JWT', 'bcrypt', 'Multer uploads'],
-      Database: ['PostgreSQL'],
-    },
-    features: [
-      'Several matrimonial sites from one deployment, each with its own link, branding, members, matchmakers and admin',
-      'Every record is scoped to its site: members never see another site’s members, matches or messages',
-      'English / Amharic toggle that switches the whole interface live',
-      '12-step registration wizard with per-step validation and draft autosave',
-      'Preference-based matching with a 0–100% compatibility score and the reasons behind it',
-      'Real-time chat over WebSocket with typing indicators, presence and read receipts',
-      'Family profiles and family-to-family connections',
-      'Mobile navigation and layouts designed for small screens first; respects reduced-motion settings',
-    ],
-    diagram: [
-      { title: 'Phone / browser', items: ['React SPA', 'Site link /#/o/:site', 'EN / AM'] },
-      { title: 'Express API', items: ['JWT auth + roles', 'Site-scoped reads', 'Matching engine'] },
-      { title: 'Real time', items: ['WebSocket chat', 'Presence & receipts'] },
-      { title: 'Data', items: ['PostgreSQL', 'Photo uploads'] },
-    ],
+// ---- Paid client projects ----
+const fiveC = {
+  slug: '5c-mentorship',
+  name: '5C Mentorship',
+  script: 'Learn & earn',
+  display: 'Mentorship',
+  category: 'Mentorship marketplace · web, iOS & Android',
+  tags: ['web', 'fullstack', 'mobile', 'client'],
+  client: true,
+  clientName: '5C Mentorship',
+  roleLabel: 'Full-stack developer',
+  summary:
+    'A mentorship platform where mentors create and run programs, mentees discover and join them, and sponsors fund mentees who cannot pay. Admins review programs, manage users and handle payouts. It runs on the web and as a Flutter app for iOS and Android, all on one API.',
+  liveUrl: 'https://www.5c-mentorship.com',
+  repoUrl: null,
+  repoNote: 'Client project: the repository is private.',
+  status: 'Live',
+  cover: img('5c/guest-home'),
+  showcase: './img/responsive/5c.webp',
+  gallery: [
+    { src: img('5c/guest-home'), caption: 'Public home page' },
+    { src: img('5c/mentee-home'), caption: 'Mentee dashboard (demo account)' },
+    { src: img('5c/mentor-home'), caption: 'Mentor dashboard with wallet and programs (demo account)' },
+    { src: img('5c/mentor-sessions'), caption: 'Session calendar' },
+    { src: img('5c/mentor-create-program'), caption: 'Creating a program' },
+    { src: img('5c/admin-dashboard'), caption: 'Admin dashboard' },
+  ],
+  mobile: [img('5c/mobile-home'), img('5c/mobile-search'), img('5c/mobile-program')],
+  stack: {
+    Frontend: ['React 18', 'Vite', 'React Router', 'Redux Toolkit', 'Tailwind CSS', 'Radix UI', 'FullCalendar'],
+    Backend: ['Node.js', 'Express', 'Socket.IO', 'Joi validation', 'JWT', 'bcrypt', 'Helmet', 'express-rate-limit', 'node-cron'],
+    Database: ['MongoDB'],
+    Mobile: ['Flutter', 'Provider', 'Dio', 'socket_io_client', 'Firebase Cloud Messaging'],
+    Payments: ['Stripe', 'PayPal'],
+    Infrastructure: ['Vercel (web)', 'Render (API)', 'Codemagic (iOS & Android builds)', 'Docker Compose'],
+    Testing: ['Playwright (unit, API, E2E, cross-browser)', 'Postman / Newman', 'k6', 'OWASP ZAP'],
   },
-];
+  problem:
+    'People who want guidance from industry experts and academics have no simple way to find a mentor, pay for a program, or get sponsored when they cannot pay. Mentors need one place to run programs, sessions and payouts.',
+  solution:
+    'One platform with programs, live sessions, progress assessments, real-time chat, subscriptions and paid programs, sponsorship, mentor wallets and monthly payouts, plus an admin portal for reviews, finance and monitoring.',
+  users: ['Mentees', 'Mentors', 'Sponsors', 'Platform admins'],
+  challenge:
+    'The build received for testing failed all 37 end-to-end cases. Every flow, from registration to payment and payouts, had to work on the web and on phones before launch.',
+  approach:
+    'A written test workbook drove the fixes: each defect was logged, fixed, and retested, followed by regression runs and a release gate agreed with the client.',
+  steps: ['Test', 'Fix', 'Retest', 'Release'],
+  results: [
+    { value: '37/37', label: 'E2E cases passing after fixes' },
+    { value: '281', label: 'defects fixed and closed' },
+    { value: '12/12', label: 'release-gate criteria met' },
+  ],
+  features: [
+    'Programs with cover images, departments and subjects, free trials and activation fees',
+    'Scheduled live sessions with a calendar view and shared materials',
+    'Progress assessments every two weeks',
+    'Group and direct chat with online status (Socket.IO)',
+    'Subscriptions, paid programs, mentor wallet, withdrawals and monthly payouts (Stripe and PayPal)',
+    'Sponsorship with history, totals and a wall of fame',
+    'In-app, email and push notifications (Firebase Cloud Messaging)',
+    'Issue reporting with screenshots and account-removal requests',
+    'Admin portal: users, program review, finance, reports and monitoring',
+    'Flutter app for iOS and Android on the same API',
+  ],
+  role:
+    'Paid freelance work for the client: development across the web app, API and mobile app, the test workbook and the fixes it led to, and the handover documents (user manuals, QA report, go-live and hosting guides).',
+  diagram: [
+    { title: 'Clients', items: ['React web app', 'Flutter iOS / Android', 'Admin portal'] },
+    { title: 'Express API', items: ['JWT + roles', 'Joi validation', 'Socket.IO chat'] },
+    { title: 'Services', items: ['Stripe · PayPal', 'Firebase push', 'Email'] },
+    { title: 'Data & jobs', items: ['MongoDB', 'Cron payouts', 'Uploads'] },
+  ],
+  security: [
+    'JWT authentication with bcrypt password hashing',
+    'Helmet security headers and rate limiting on the API',
+    'Request validation with Joi',
+    'Payments tested without live credentials; switching on live PayPal and Stripe was left to the client',
+  ],
+  lessons: ['A written test workbook with a release gate turns “is it ready?” into a checklist the client can sign off.'],
+};
 
-export const moreProjects = [
-  {
-    name: 'Xer Store',
-    category: 'Multi-store marketplace',
-    tags: ['web', 'fullstack'],
-    image: './img/responsive/xer.webp',
-    summary: 'Resellers open their own stores. Carts split into one order per store, and orders are tracked from “New” to “Delivered”.',
-    stack: ['Node.js', 'Express', 'Cloudflare Workers', 'Cloudflare D1'],
-    repoUrl: GH + 'Xer-Store',
-    liveUrl: null,
+const mawaddah = {
+  slug: 'mawaddah',
+  name: 'Mawaddah',
+  script: 'Two families',
+  display: 'Matrimonial',
+  category: 'Bilingual matrimonial platform · mobile-first',
+  tags: ['web', 'fullstack', 'mobile', 'client'],
+  client: true,
+  clientName: 'Mawaddah',
+  roleLabel: 'Full-stack developer',
+  summary:
+    'A bilingual (English / Amharic) matrimonial platform that runs several matrimonial sites from one deployment, each with its own members, matchmakers and admin. It is a responsive web app designed for phones first, not a native app.',
+  liveUrl: 'https://matrimonial-website-woad.vercel.app',
+  repoUrl: null,
+  repoNote: 'Client project: the repository is private.',
+  status: 'Live',
+  cover: './img/responsive/mawaddah-desktop.webp',
+  showcase: './img/responsive/mawaddah.webp',
+  shotNote: 'Taken from a local run of the code with demo data. No member data is shown.',
+  gallery: [{ src: './img/responsive/mawaddah-desktop.webp', caption: 'Home page on desktop' }],
+  mobile: ['./img/responsive/mawaddah-phone.webp'],
+  screens: [
+    { src: './img/responsive/mawaddah-phone.webp', caption: 'Home page on a phone (390 px)' },
+    { src: './img/responsive/mawaddah-tablet.webp', caption: 'Home page on a tablet (768 px)' },
+  ],
+  stack: {
+    Frontend: ['React', 'Vite', 'React Router', 'Responsive CSS'],
+    Backend: ['Node.js', 'Express', 'WebSocket (ws)', 'JWT', 'bcrypt', 'Multer uploads'],
+    Database: ['PostgreSQL'],
+    Testing: ['Playwright', 'Postman / Newman', 'Selenium', 'k6', 'OWASP ZAP'],
   },
-  {
-    name: 'AFUR Management System',
-    category: 'Shop management & POS',
-    tags: ['web', 'fullstack'],
-    image: './img/responsive/afur.webp',
-    summary: 'POS with split payments, inventory, purchases, expenses, staff, cash-drawer shifts and analytics for an auto-glass business.',
-    stack: ['React', 'Vite', 'Express', 'MongoDB'],
-    repoUrl: GH + 'AFUR-Management--System',
-    liveUrl: 'https://afur-management-system.vercel.app',
+  problem:
+    'Families looking for a match want to know the family as well as the person, in their own language, and different communities need their own site with their own matchmakers.',
+  solution:
+    'One deployment that serves several matrimonial sites. A super-admin creates each site with its own link, branding, religions and ethnicities; members, matchmakers and admins only ever see their own site.',
+  users: ['Members and their families', 'Matchmakers', 'Site admins', 'Platform super-admin'],
+  challenge:
+    'Keep each site’s members, matches, messages and staff completely separate while running everything from one codebase and one database.',
+  approach:
+    'Every record carries the organization it belongs to, and every API read is scoped to the site the request is for.',
+  steps: ['Scope', 'Match', 'Chat', 'Verify'],
+  results: [
+    { value: '74', label: 'Playwright tests passed' },
+    { value: '24', label: 'API assertions, 0 failed' },
+    { value: '4', label: 'browsers passed the golden path' },
+  ],
+  features: [
+    'Several matrimonial sites from one deployment, each with its own link, branding, members, matchmakers and admin',
+    'Every record is scoped to its site: members never see another site’s members, matches or messages',
+    'English / Amharic toggle that switches the whole interface live',
+    '12-step registration wizard with per-step validation and draft autosave',
+    'Preference-based matching with a 0–100% compatibility score and the reasons behind it',
+    'Real-time chat over WebSocket with typing indicators, presence and read receipts',
+    'Family profiles and family-to-family connections',
+    'Mobile navigation and layouts designed for small screens first; respects reduced-motion settings',
+  ],
+  role: 'Paid freelance work for the client: front end, API, matching, real-time chat and the automated test suite.',
+  diagram: [
+    { title: 'Phone / browser', items: ['React SPA', 'Site link /#/o/:site', 'EN / AM'] },
+    { title: 'Express API', items: ['JWT auth + roles', 'Site-scoped reads', 'Matching engine'] },
+    { title: 'Real time', items: ['WebSocket chat', 'Presence & receipts'] },
+    { title: 'Data', items: ['PostgreSQL', 'Photo uploads'] },
+  ],
+  security: [
+    'Passwords hashed with bcrypt; JWT sessions',
+    'Organization-scoped reads on every API route',
+    'OWASP ZAP baseline scan: 0 failures, 6 warnings, 65 passed',
+  ],
+};
+
+const afur = {
+  slug: 'afur',
+  name: 'AFUR Management System',
+  script: 'Point of sale',
+  display: 'AFUR',
+  category: 'Shop management & POS for an auto-glass importer',
+  tags: ['web', 'fullstack', 'client'],
+  client: true,
+  clientName: 'AFUR Import PLC',
+  roleLabel: 'Full-stack developer',
+  summary:
+    'Complete shop management for AFUR Import PLC, a windshield business: POS, inventory, purchases, expenses, customers, suppliers, staff, cash-drawer shifts and analytics.',
+  liveUrl: 'https://afur-management-system.vercel.app',
+  repoUrl: GH + 'AFUR-Management--System',
+  status: 'Live',
+  cover: img('afur/desktop'),
+  showcase: './img/responsive/afur.webp',
+  shotNote: 'Taken from a local run of the code with its sample products and demo sales.',
+  gallery: [
+    { src: img('afur/desktop'), caption: 'Dashboard: revenue, profit, unpaid sales, best sellers and low-stock alerts' },
+  ],
+  mobile: [img('afur/phone')],
+  stack: {
+    Frontend: ['React 18', 'Vite', 'React Router', 'Recharts'],
+    Backend: ['Node.js', 'Express', 'JWT', 'Mongoose'],
+    Database: ['MongoDB (Atlas)'],
+    Infrastructure: ['Vercel (front end)', 'Render (API)'],
   },
-  {
-    name: 'Aifa Foods ERP',
-    category: 'Manufacturing ERP (Odoo add-ons)',
-    tags: ['web'],
-    image: './img/responsive/erp.webp',
-    summary: 'Seven custom Odoo 17 modules for a fruit-dehydration plant: sourcing, yield-controlled BOMs, HACCP quality gates and traceability.',
-    stack: ['Odoo 17', 'Python', 'PostgreSQL', 'Docker'],
-    repoUrl: GH + 'ERP-manufacturing-management',
-    liveUrl: 'https://erp-manufacturing-management.vercel.app',
+  problem:
+    'A windshield shop needs to sell, track stock by vehicle and glass type, follow unpaid invoices and close the cash drawer each day, without separate spreadsheets.',
+  solution:
+    'One web app covering the whole shop: a POS with split payments and offline mode, inventory with a stock-movement audit trail, purchases that update cost prices, expenses, staff commissions, shifts and profit reports.',
+  users: ['Shop owner', 'Sales staff', 'Cashier'],
+  challenge: 'Keep selling when the internet drops, without creating duplicate sales when the connection comes back.',
+  approach:
+    'Offline sales are queued in the browser and synced automatically; each carries an offline ID, so the API returns the existing sale instead of creating a duplicate.',
+  steps: ['Sell', 'Stock', 'Collect', 'Report'],
+  results: [
+    { value: '11', label: 'app sections, POS to reports' },
+    { value: '5', label: 'payment methods with split payments' },
+    { value: '15%', label: 'VAT toggle on each sale' },
+  ],
+  features: [
+    'POS: search by code, name, vehicle or category; line and order discounts; VAT 15% toggle',
+    'Cash, card, mobile wallet, PayPal and bank transfer, with split payments and drafts',
+    'Offline mode: sales queue in the browser and sync automatically',
+    'Printable and emailed receipts',
+    'Clickable PAID / UNPAID badges, partial payments, and voids that return stock',
+    'Windshield categories, reorder levels, low-stock alerts, transfers and a stock-movement audit trail',
+    'Purchase orders: receiving one adds stock and updates the cost price',
+    'Customers, suppliers, staff performance and commission',
+    'Cash-drawer shifts: expected vs counted cash',
+    'P&L, sales trends, best sellers and slow movers',
+  ],
+  role: 'Paid freelance work for AFUR Import PLC: I built the React front end, the Express API and the MongoDB data model, and deployed it.',
+  diagram: [
+    { title: 'Browser', items: ['React SPA', 'Offline sale queue'] },
+    { title: 'Express API', items: ['JWT auth', 'Sales · stock · purchases', 'Reports'] },
+    { title: 'Data', items: ['MongoDB', 'Stock movements'] },
+  ],
+  security: ['Single admin login from environment variables, with JWT sessions', 'CORS restricted to the deployed front end'],
+};
+
+// ---- Independent projects ----
+const xer = {
+  slug: 'xer-store',
+  name: 'Xer Store',
+  script: 'Many stores',
+  display: 'Marketplace',
+  category: 'Multi-store marketplace for resellers',
+  tags: ['web', 'fullstack'],
+  summary:
+    'A multi-store marketplace for resellers who bring products from Shein, Amazon and other sources and sell them locally. Sellers open their own stores; shoppers buy from several stores in one cart.',
+  liveUrl: null,
+  repoUrl: GH + 'Xer-Store',
+  status: 'Built: runs on Cloudflare Workers or Node.js',
+  cover: img('xer/desktop'),
+  showcase: './img/responsive/xer.webp',
+  shotNote: 'Taken from a local run of the code with its built-in sample data.',
+  gallery: [{ src: img('xer/desktop'), caption: 'Home: stores first, then products by category' }],
+  mobile: [img('xer/phone')],
+  stack: {
+    Backend: ['Node.js 22', 'Express 5', 'Cloudflare Workers'],
+    Database: ['Cloudflare D1 (SQLite)'],
+    Frontend: ['HTML', 'CSS', 'JavaScript'],
+    Testing: ['Node test runner'],
   },
-  {
-    name: 'Rebuild Ancharo',
-    category: 'Fundraising & community website',
-    tags: ['web'],
-    image: './img/responsive/ancharo.webp',
-    summary: 'A campaign site with fundraising progress, a gallery, news, donor receipt uploads and an admin area.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Supabase'],
-    repoUrl: GH + 'Ancharo',
-    liveUrl: 'https://ancharo.vercel.app',
+  problem: 'Local resellers sell imported products through chats, with no shop, no stock count and no way for buyers to track an order.',
+  solution:
+    'Each seller opens a store and lists products as “available now” (stock counts down) or “by order”. A cart across stores becomes one order per store, tracked by code and phone number.',
+  users: ['Resellers', 'Shoppers'],
+  challenge: 'One cart can hold items from several stores, but each store must receive and manage only its own order.',
+  approach: 'Checkout splits the cart into one order per store; cancelling puts in-stock items back in stock.',
+  steps: ['List', 'Shop', 'Split', 'Track'],
+  results: [
+    { value: '7', label: 'order statuses' },
+    { value: '2', label: 'runtimes from one codebase' },
+    { value: 'Free', label: 'Cloudflare plan it runs on' },
+  ],
+  features: [
+    'Seller stores with name, logo, phone / WhatsApp, city and colour',
+    'Available-now products with stock that counts down; by-order products with delivery estimates',
+    'Filters by category, availability, source and price, plus search',
+    'Cross-store cart that becomes one order per store',
+    'Order tracking by code and phone: New → Confirmed → Ordered → Arrived → Out for delivery → Delivered',
+    'Sample data for a full demo; switched off with one setting before launch',
+  ],
+  role: 'Sole developer: data model, API, storefront, seller area and deployment setup.',
+  diagram: [
+    { title: 'Browser', items: ['Storefront', 'Seller area', 'Order tracking'] },
+    { title: 'Server', items: ['Express (Node.js)', 'or Cloudflare Worker'] },
+    { title: 'Data', items: ['Cloudflare D1', 'Photos in D1'] },
+  ],
+};
+
+const erp = {
+  slug: 'aifa-erp',
+  name: 'Aifa Foods ERP',
+  script: 'Farm to shelf',
+  display: 'ERP',
+  category: 'Manufacturing ERP (Odoo 17 add-ons)',
+  tags: ['web', 'fullstack'],
+  typeLabel: 'Proposal build for a client',
+  summary:
+    'Seven custom Odoo 17 Community modules for Aifa Foods, an Ethiopian dried-fruit producer: farm-gate sourcing, dehydration BOMs with yield control, HACCP quality gates, farm-to-shelf traceability, retail consignment and ESG reporting.',
+  liveUrl: 'https://erp-manufacturing-management.vercel.app',
+  repoUrl: GH + 'ERP-manufacturing-management',
+  status: 'Proposal v3.0: modules built and verified',
+  cover: img('erp/desktop'),
+  showcase: './img/responsive/erp.webp',
+  shotNote: 'The proposal site (Next.js), from a local run of the code.',
+  gallery: [{ src: img('erp/desktop'), caption: 'Proposal site presenting the build' }],
+  mobile: [img('erp/phone')],
+  stack: {
+    ERP: ['Odoo 17 Community', 'Python', 'PostgreSQL'],
+    Infrastructure: ['Docker Compose', 'Demo and smoke-test scripts'],
+    'Proposal site': ['Next.js', 'Vercel'],
   },
-];
+  problem:
+    'A fruit dehydration plant sourcing from 200+ smallholder farmers needs to know yields, quality and where each pouch came from; stock Odoo does not model this.',
+  solution:
+    'Seven add-on modules that turn Odoo Community into a dehydration plant system, with quality gates that actually block stock and a traceability lookup from pouch back to farm.',
+  users: ['Plant managers', 'Quality staff', 'Sourcing officers', 'Retail partners'],
+  challenge: 'One fresh-to-dry ratio does not fit pineapple, mango and tomato.',
+  approach: 'Three-stage dehydration BOMs with per-fruit yield control instead of one fixed ratio.',
+  steps: ['Source', 'Process', 'Check', 'Trace'],
+  results: [
+    { value: '7', label: 'modules built and verified' },
+    { value: '26', label: 'requirements implemented' },
+    { value: '0 ETB', label: 'software licence cost' },
+  ],
+  features: [
+    'Farm-gate sourcing from outgrowers',
+    'Three-stage dehydration BOMs with real yield control',
+    'HACCP quality gates that block stock',
+    'Farm-to-shelf traceability lookup',
+    'Retail consignment',
+    'ESG impact reporting',
+    'One-command demo: database in ETB, all modules installed, a full seeded cycle and a smoke test',
+  ],
+  role: 'Sole developer: module design and code, demo tooling, documentation and the proposal site.',
+  diagram: [
+    { title: 'Odoo 17', items: ['aifa_sourcing', 'aifa_processing', 'aifa_quality'] },
+    { title: 'Add-ons', items: ['aifa_traceability', 'aifa_consignment', 'aifa_impact'] },
+    { title: 'Data', items: ['PostgreSQL', 'Filestore'] },
+    { title: 'Web', items: ['Next.js proposal site', 'Trace lookup proxy'] },
+  ],
+};
+
+const ancharo = {
+  slug: 'rebuild-ancharo',
+  name: 'Rebuild Ancharo',
+  script: 'Our city',
+  display: 'Ancharo',
+  category: 'Fundraising & community website',
+  tags: ['web'],
+  summary:
+    'A bilingual (English / Amharic) campaign site to raise money and renew the city of Ancharo, with donor receipt uploads, community votes, volunteering, project pledges and an admin panel.',
+  liveUrl: 'https://ancharo.vercel.app',
+  repoUrl: GH + 'Ancharo',
+  status: 'Live',
+  cover: img('ancharo/desktop'),
+  showcase: './img/responsive/ancharo.webp',
+  shotNote: 'Taken from a local run without the live database, so the fundraising total shows 0.',
+  gallery: [{ src: img('ancharo/desktop'), caption: 'Home page with the fundraising panel' }],
+  mobile: [img('ancharo/phone')],
+  stack: {
+    Frontend: ['HTML', 'CSS', 'JavaScript (no build step)'],
+    Backend: ['Supabase (auth, database, storage)'],
+    Infrastructure: ['Vercel'],
+  },
+  problem: 'A city campaign needs to collect donations transparently, show where the money went and involve people who can give time instead of money.',
+  solution:
+    'A static site with Supabase behind it: donors upload transfer receipts that admins approve, the progress bar and supporters wall update from approved donations, and spending is shown publicly.',
+  users: ['Donors and diaspora', 'Volunteers', 'Campaign admins'],
+  challenge: 'Show donations publicly without exposing donors’ details.',
+  approach: 'Donors appear as “Anonymous” unless they choose to show their name; only vote totals are public.',
+  steps: ['Give', 'Verify', 'Show', 'Involve'],
+  results: [
+    { value: '2', label: 'languages (EN / አማ)' },
+    { value: '9', label: 'pages, including admin' },
+    { value: '0', label: 'build steps' },
+  ],
+  features: [
+    'Fundraising progress with animated counters and a countdown',
+    'Receipt upload and review, with downloadable thank-you certificates',
+    'Community votes, volunteering by profession and project pledges',
+    'Gallery, news and announcements managed from the admin panel',
+    'Public “where the money went” spending list',
+    'Printable community member cards with a QR verification page',
+    'Every page in English and Amharic; phones set to Amharic open in Amharic',
+  ],
+  role: 'Sole developer: design, pages, Supabase setup and the admin panel.',
+  diagram: [
+    { title: 'Browser', items: ['Static pages', 'EN / አማ'] },
+    { title: 'Supabase', items: ['Phone + password auth', 'Receipts storage', 'Database'] },
+    { title: 'Admin', items: ['Approve receipts', 'Spending', 'Votes & pledges'] },
+  ],
+};
+
+projects.splice(1, 0, fiveC);
+projects.splice(3, 0, mawaddah);
+projects.splice(5, 0, afur);
+projects.push(xer, erp, ancharo);
+
+export const clientProjects = projects.filter((p) => p.client);
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);

@@ -1,13 +1,12 @@
 import { usePageMeta } from '../components/ui.jsx';
 import { profile, experience, education, skills } from '../data/profile.js';
-import { projects, mobileProjects } from '../data/projects.js';
+import { projects, clientProjects } from '../data/projects.js';
 
 // Printable CV. `npm run cv` exports this route to public/Riham-Awol-Full-Stack-Developer-CV.pdf
 export default function Cv() {
   usePageMeta('CV');
   const site = 'riham-awol.github.io/FullStack-Portfolio';
   const featured = ['taskflow', 'bevsupply', 'paysure', 'brandai', 'yora-beauty', 'cinevault'].map((s) => projects.find((p) => p.slug === s));
-  const le = mobileProjects[0];
   return (
     <div className="cv">
       <header className="cv-head">
@@ -52,17 +51,23 @@ export default function Cv() {
       </section>
 
       <section>
-        <h2>Selected projects (built end to end)</h2>
+        <h2>Paid client projects (freelance)</h2>
+        {clientProjects.map((p) => (
+          <div className="cv-item" key={p.slug}>
+            <div className="cv-row"><b>{p.name}{p.clientName !== p.name ? ` (${p.clientName})` : ""}: {p.category}</b><span>{new URL(p.liveUrl).host}</span></div>
+            <p>{p.summary} <i>{[...(p.stack.Frontend || []).slice(0, 2), ...(p.stack.Backend || []).slice(0, 2), ...(p.stack.Database || []).slice(0, 1), ...(p.stack.Mobile || []).slice(0, 1)].map((t) => t.replace(/ \(.*\)/, '')).join(' · ')}</i></p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Selected independent projects (built end to end)</h2>
         {featured.map((p) => (
           <div className="cv-item" key={p.slug}>
             <div className="cv-row"><b>{p.name}: {p.category}</b><span>{p.liveUrl ? new URL(p.liveUrl).host : p.status.split(':')[0]}</span></div>
             <p>{p.summary} <i>{[...(p.stack.Frontend || []).slice(0, 2), ...(p.stack.Backend || []).slice(0, 2), ...(p.stack.Database || []).slice(0, 2)].map((t) => t.replace(/ \(.*\)/, '')).join(' · ')}</i></p>
           </div>
         ))}
-        <div className="cv-item">
-          <div className="cv-row"><b>{le.name}: {le.category}</b><span>{new URL(le.liveUrl).host}</span></div>
-          <p>{le.summary} <i>React · Node.js · Express · WebSocket · PostgreSQL</i></p>
-        </div>
       </section>
 
       <section>

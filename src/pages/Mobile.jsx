@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Diagram, ExternalLink, Phone, Reveal, Showcase, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
-import { mobileProjects, getProject } from '../data/projects.js';
+import { getProject } from '../data/projects.js';
 import { skills } from '../data/profile.js';
 
 const jump = (id) => (e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
 export default function Mobile() {
   usePageMeta('Mobile applications', 'Mobile work by Riham Awol: a mobile-first bilingual matrimonial platform, an Android app (Trusted Web Activity), installable PWAs and responsive web apps.');
-  const mw = mobileProjects[0];
+  const mw = getProject('mawaddah');
+  const fc = getProject('5c-mentorship');
   const yora = getProject('yora-beauty');
   const her = getProject('her-solution');
   const responsive = ['taskflow', 'bevsupply', 'cinevault', 'brandai', 'paysure'].map(getProject);
@@ -18,9 +19,10 @@ export default function Mobile() {
         <div className="wrap">
           <p className="crumbs"><Link to="/">Home</Link> / Mobile applications</p>
           <TitleStack script="On every device" as="h1" size="xl">Mobile Apps</TitleStack>
-          <p className="lead">A mobile-first matrimonial platform, an Android app shipped through CI, and installable progressive web apps. Each one is labelled for what it actually is.</p>
+          <p className="lead">A mobile-first matrimonial platform, a mentorship platform with a Flutter app for iOS and Android, an Android app shipped through CI, and installable progressive web apps. Each one is labelled for what it actually is.</p>
           <div className="btn-row" style={{ marginTop: 22 }}>
             <a className="btn sm" href="#featured-mobile" onClick={jump('featured-mobile')}>Mobile-first · {mw.name}</a>
+            <a className="btn sm outline" href="#flutter" onClick={jump('flutter')}>Flutter · {fc.name}</a>
             <a className="btn sm outline" href="#installable" onClick={jump('installable')}>Installable apps</a>
             <a className="btn sm outline" href="#responsive" onClick={jump('responsive')}>Responsive web</a>
           </div>
@@ -32,14 +34,14 @@ export default function Mobile() {
         <div className="wrap">
           <div className="mobile-hero">
             <Reveal>
-              <span className="pill">01 · {mw.kind}</span>
+              <span className="pill">01 · Mobile-first web app</span> <span className="pill paid">Paid client project</span>
               <h2 className="title-stack" style={{ marginTop: 16 }}><span className="script">Two families</span><span className="display lg">{mw.name}</span></h2>
               <p className="proj-cat kicker" style={{ margin: '10px 0 16px' }}>{mw.category}</p>
               <p>{mw.summary}</p>
-              <p className="notice">Screenshots were taken from a local run of the code with its demo data. No member data is shown. {mw.repoNote}</p>
+              <p className="notice">{mw.shotNote} {mw.repoNote}</p>
               <div className="btn-row" style={{ marginTop: 18 }}>
                 <ExternalLink href={mw.liveUrl} className="btn">Live site</ExternalLink>
-                <span className="tag">Private repository</span>
+                <Link className="btn outline" to="/projects/mawaddah">Case study <Icon name="arrow" size={14} /></Link>
               </div>
             </Reveal>
             <Reveal className="mobile-cover">
@@ -69,8 +71,31 @@ export default function Mobile() {
         </div>
       </section>
 
+      {/* Flutter app */}
+      <section className="section" id="flutter" style={{ scrollMarginTop: 70 }}>
+        <div className="wrap">
+          <div className="mobile-hero">
+            <Reveal>
+              <span className="pill">02 · Web + Flutter app (iOS & Android)</span> <span className="pill paid">Paid client project</span>
+              <h2 className="title-stack" style={{ marginTop: 16 }}><span className="script">{fc.script}</span><span className="display lg">{fc.name}</span></h2>
+              <p className="proj-cat kicker" style={{ margin: '10px 0 16px' }}>{fc.category}</p>
+              <p>{fc.summary}</p>
+              <p className="notice">Screens on a phone, from the project’s training guide (demo accounts). iOS and Android builds run on Codemagic. {fc.repoNote}</p>
+              <Tags items={fc.stack.Mobile} />
+              <div className="btn-row" style={{ marginTop: 18 }}>
+                <ExternalLink href={fc.liveUrl} className="btn">Live site</ExternalLink>
+                <Link className="btn outline" to={`/projects/${fc.slug}`}>Case study <Icon name="arrow" size={14} /></Link>
+              </div>
+            </Reveal>
+            <Reveal className="phone-row" style={{ flexWrap: 'nowrap', gap: 12 }}>
+              {fc.mobile.slice(0, 2).map((m, i) => <Phone key={m} src={m} alt={`${fc.name} on a phone, screen ${i + 1}`} />)}
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* Installable */}
-      <section className="section" id="installable" style={{ scrollMarginTop: 70 }}>
+      <section className="section alt" id="installable" style={{ scrollMarginTop: 70 }}>
         <div className="wrap">
           <TitleStack script="Install on a phone" size="lg">Installable apps</TitleStack>
           <p className="lead" style={{ marginTop: 18 }}>Two web products that install on phones. Their real screens are shown below.</p>
@@ -109,7 +134,7 @@ export default function Mobile() {
       </section>
 
       {/* Responsive */}
-      <section className="section alt" id="responsive" style={{ scrollMarginTop: 70 }}>
+      <section className="section" id="responsive" style={{ scrollMarginTop: 70 }}>
         <div className="wrap center">
           <TitleStack script="Mobile-first" size="lg" center>Responsive web</TitleStack>
           <p className="lead" style={{ marginTop: 18 }}>These are web applications, not native apps. They are shown on a phone to show that every layout is designed for small screens.</p>
@@ -125,7 +150,7 @@ export default function Mobile() {
       </section>
 
       {/* Capabilities + future */}
-      <section className="section">
+      <section className="section alt">
         <div className="wrap platform-grid">
           <div>
             <TitleStack script="What I use" size="md">Mobile toolkit</TitleStack>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Browser, Showcase, ExternalLink, Reveal, ResultBar, Steps, TitleStack, useInView, usePageMeta } from '../components/ui.jsx';
-import { projects, mobileProjects, moreProjects } from '../data/projects.js';
+import { projects } from '../data/projects.js';
 import { profile, process } from '../data/profile.js';
 
 const FOLDER_COLORS = ['#4263EB', '#A78BFA', '#111318', '#858B98'];
@@ -135,6 +135,7 @@ function Feature({ p, index, flip }) {
     <Reveal className={`feature ${flip ? 'flip' : ''}`}>
       <div>
         <span className="pill">Case study {String(index).padStart(2, '0')}</span>
+        {p.client && <span className="pill paid" style={{ marginLeft: 8 }}>Paid client project{p.clientName !== p.name ? ` · ${p.clientName}` : ""}</span>}
         <h2 className="title-stack"><span className="script">{p.script}</span><span className="display lg">{p.display}</span></h2>
         <p className="proj-name">{p.name}</p>
         <p className="proj-cat">{p.category}</p>
@@ -151,7 +152,7 @@ function Feature({ p, index, flip }) {
         </div>
       </div>
       {p.showcase ? (
-        <div className="feature-media"><Showcase src={p.showcase} alt={`${p.name} on desktop, tablet and phone`} /></div>
+        <div className="feature-media"><Showcase src={p.showcase} alt={`${p.name} on desktop and phone`} /></div>
       ) : (
         <div className="feature-media mosaic">
           {shots.map((s) => <Browser key={s.src} src={s.src} alt={`${p.name}: ${s.caption}`} url={p.liveUrl} />)}
@@ -163,8 +164,8 @@ function Feature({ p, index, flip }) {
 
 function Snapshot() {
   const [ref, inView] = useInView();
-  const all = [...projects, ...mobileProjects];
-  const techs = ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'MySQL', 'Express', 'Playwright', 'Docker'];
+  const all = projects;
+  const techs = ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'MySQL', 'MongoDB', 'Express', 'Playwright', 'Docker'];
   const usage = techs.map((t) => ({
     t,
     n: all.filter((p) => Object.values(p.stack).flat().some((s) => s.toLowerCase().includes(t.toLowerCase()))).length,
@@ -179,10 +180,9 @@ function Snapshot() {
   ];
   const types = [
     { l: 'SaaS platforms', n: 4, c: '#111318' },
-    { l: 'Commerce & marketplaces', n: 2, c: '#4263EB' },
-    { l: 'Consumer web apps', n: 2, c: '#A78BFA' },
+    { l: 'Commerce & marketplaces', n: 3, c: '#4263EB' },
+    { l: 'Consumer web apps', n: 3, c: '#A78BFA' },
     { l: 'Business systems', n: 2, c: '#858B98' },
-    { l: 'Mobile-first platform', n: 1, c: '#c9bdfb' },
     { l: 'Websites', n: 1, c: '#dcd8cf' },
   ];
   const total = types.reduce((s, x) => s + x.n, 0);
@@ -310,27 +310,28 @@ function Process() {
   );
 }
 
-function MoreWork() {
-  const opts = [['all', 'All'], ['fullstack', 'Full-stack'], ['web', 'Web']];
+function AllWork() {
+  const opts = [['all', 'All'], ['client', 'Paid client work'], ['fullstack', 'Full-stack'], ['mobile', 'Mobile'], ['saas', 'SaaS'], ['ai', 'AI']];
   const [f, setF] = useState('all');
-  const list = useMemo(() => moreProjects.filter((p) => f === 'all' || p.tags.includes(f)), [f]);
+  const list = useMemo(() => projects.filter((p) => f === 'all' || p.tags.includes(f)), [f]);
   return (
     <section className="section alt">
       <div className="wrap center">
-        <TitleStack script="Additional" center>Projects</TitleStack>
-        <p className="lead" style={{ marginTop: 18 }}>More independent builds: marketplaces, point of sale, ERP modules and community websites.</p>
-        <div className="filterbar" role="group" aria-label="Filter additional projects">
+        <TitleStack script="Everything" center>Projects</TitleStack>
+        <p className="lead" style={{ marginTop: 18 }}>Independent products and paid client work together, each shown at desktop and phone sizes from real screenshots.</p>
+        <div className="filterbar" role="group" aria-label="Filter projects">
           {opts.map(([id, l]) => <button key={id} type="button" aria-pressed={f === id} onClick={() => setF(id)}>{l}</button>)}
         </div>
-        <div className="gallery" style={{ textAlign: 'left' }}>
+        <div className="gallery" style={{ textAlign: 'left' }} key={f}>
           {list.map((p) => (
-            <figure key={p.name}>
-              <div className="shot"><img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /></div>
-              <p className="client">{p.name}</p>
-              <p className="client-sub">{p.category} · {p.stack.join(', ')}</p>
+            <figure key={p.slug}>
+              <Link to={`/projects/${p.slug}`} className="shot" aria-label={`${p.name} case study`}><img src={p.showcase || p.cover} alt="" loading="lazy" /></Link>
+              <p className="client">{p.name}{p.client && <span className="paid-dot">Paid</span>}</p>
+              <p className="client-sub">{p.category}</p>
               <div className="links">
+                <Link to={`/projects/${p.slug}`}>Case study →</Link>
                 {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live ↗</a>}
-                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
               </div>
             </figure>
           ))}
@@ -342,7 +343,7 @@ function MoreWork() {
 
 export default function Home() {
   usePageMeta(null, 'Riham Awol, Full-Stack Software Developer building web applications, mobile apps and backend systems with React, Next.js, Node.js, PostgreSQL and Flutter.');
-  const featured = ['taskflow', 'bevsupply', 'paysure', 'brandai'].map((s) => projects.find((p) => p.slug === s));
+  const featured = ['taskflow', '5c-mentorship', 'paysure', 'afur'].map((s) => projects.find((p) => p.slug === s));
   return (
     <>
       <Hero />
@@ -354,13 +355,13 @@ export default function Home() {
             <TitleStack script="Featured" center id="featured-title">Case studies</TitleStack>
           </div>
           {featured.map((p, i) => <Feature key={p.slug} p={p} index={i + 1} flip={i % 2 === 1} />)}
-          <div className="center"><Link className="btn" to="/work">See all {projects.length + mobileProjects.length} projects <Icon name="arrow" size={16} /></Link></div>
+          <div className="center"><Link className="btn" to="/work">See all {projects.length} projects <Icon name="arrow" size={16} /></Link></div>
         </div>
       </section>
       <Snapshot />
       <Toolkit />
       <Process />
-      <MoreWork />
+      <AllWork />
       <section className="section cta">
         <div className="wrap">
           <TitleStack script="Let’s build" center>Something real</TitleStack>

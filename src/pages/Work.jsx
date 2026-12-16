@@ -2,42 +2,19 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { ProjectCard, Tags, TitleStack, usePageMeta, ExternalLink } from '../components/ui.jsx';
-import { FILTERS, projects, mobileProjects } from '../data/projects.js';
+import { FILTERS, projects } from '../data/projects.js';
 
-/* Mobile-only projects get a compact card that links to the mobile page */
-function MobileCard({ m }) {
-  return (
-    <article className="card">
-      <Link to="/mobile" className="card-media is-showcase" tabIndex={-1} aria-hidden="true">
-        <img src={m.showcase} alt="" loading="lazy" />
-      </Link>
-      <div className="card-body">
-        <div className="kicker">{m.category}</div>
-        <h3><Link to="/mobile">{m.name}</Link></h3>
-        <span className="status">{m.kind} · live</span>
-        <p>{m.summary}</p>
-        <Tags items={['React', 'Node.js', 'Express', 'WebSocket', 'PostgreSQL']} />
-        <div className="card-foot">
-          <Link className="btn sm" to="/mobile">Mobile case study <Icon name="arrow" size={15} /></Link>
-          <ExternalLink href={m.liveUrl} className="btn sm outline">Live site</ExternalLink>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export function ProjectGrid({ base = projects, showMobile = true, filters = FILTERS }) {
+export function ProjectGrid({ base = projects, filters = FILTERS }) {
   const [params, setParams] = useSearchParams();
   const f = params.get('filter') || 'all';
   const tech = params.get('tech');
   const items = [...base.map((p) => ({ type: 'web', p, tags: p.tags, tech: Object.values(p.stack).flat() }))];
-  if (showMobile) mobileProjects.forEach((m) => items.push({ type: 'mobile', p: m, tags: ['mobile'], tech: Object.values(m.stack).flat() }));
   const visible = useMemo(() => items.filter((i) =>
     (f === 'all' || i.tags.includes(f)) && (!tech || i.tech.some((t) => t.toLowerCase().includes(tech.toLowerCase())))
-  ), [f, tech, base, showMobile]);
+  ), [f, tech, base]);
   const counts = Object.fromEntries(filters.map((x) => [x.id, x.id === 'all' ? items.length : items.filter((i) => i.tags.includes(x.id)).length]));
   const shownFilters = filters.filter((x) => counts[x.id] > 0);
-  const techChips = ['Next.js', 'React', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'Prisma', 'Flutter', 'Playwright'];
+  const techChips = ['Next.js', 'React', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'MongoDB', 'Prisma', 'Flutter', 'Odoo', 'Playwright'];
   const set = (k, v) => { const n = new URLSearchParams(params); v ? n.set(k, v) : n.delete(k); setParams(n, { replace: true }); };
   return (
     <>
@@ -55,7 +32,7 @@ export function ProjectGrid({ base = projects, showMobile = true, filters = FILT
       <p className="sr-only" aria-live="polite">{visible.length} projects shown</p>
       {visible.length ? (
         <div className="cards" key={f + tech}>
-          {visible.map((i) => (i.type === 'web' ? <ProjectCard key={i.p.slug} p={i.p} /> : <MobileCard key={i.p.slug} m={i.p} />))}
+          {visible.map((i) => <ProjectCard key={i.p.slug} p={i.p} />)}
         </div>
       ) : (
         <div className="empty" style={{ marginTop: 40 }}>No projects match this combination. <button className="tag" type="button" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>
@@ -72,7 +49,7 @@ export default function Work() {
         <div className="wrap">
           <p className="crumbs"><Link to="/">Home</Link> / Work</p>
           <TitleStack script="Selected" as="h1" size="xl">Work</TitleStack>
-          <p className="lead">Applications I designed, built, tested and deployed myself. Each card shows the real stack and links to a case study, the live app and the source code.</p>
+          <p className="lead">Independent products and paid client work, side by side. Each card shows the real stack and links to a case study, the live app and, where it is public, the source code.</p>
         </div>
       </header>
       <section className="section tight" style={{ paddingTop: 0 }}>

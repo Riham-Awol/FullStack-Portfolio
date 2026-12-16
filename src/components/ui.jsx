@@ -160,6 +160,7 @@ export function ProjectCard({ p }) {
         <div className="kicker">{p.category}</div>
         <h3><Link to={`/projects/${p.slug}`}>{p.name}</Link></h3>
         <StatusDot status={p.status.split(':')[0]} />
+        {p.client && <span className="pill paid sm">Paid client project{p.clientName !== p.name ? ` · ${p.clientName}` : ""}</span>}
         <p>{p.summary}</p>
         <Tags items={allTech.slice(0, 6).map((t) => t.replace(/ \(.*\)/, ''))} />
         <div className="card-foot">
