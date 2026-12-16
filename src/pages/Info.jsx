@@ -103,7 +103,7 @@ export function Experience() {
             <div><div className="when">Ongoing</div><div className="kicker" style={{ marginTop: 6 }}>Self-directed</div></div>
             <div>
               <h3>Full-stack & mobile products</h3>
-              <p style={{ marginTop: 6 }}>I designed and built {projects.length + mobileProjects.length} featured applications end to end: SaaS platforms, e-commerce, AI tools, a fintech verification system and a Flutter app. These are my own projects, not client work.</p>
+              <p style={{ marginTop: 6 }}>I designed and built {projects.length} featured applications end to end: SaaS platforms, e-commerce, AI tools and a fintech verification system. These are my own projects, not client work. I also built Mawaddah, a mobile-first matrimonial platform, as a paid freelance client project.</p>
               <Link className="link-arrow" to="/work">View projects →</Link>
             </div>
           </div>

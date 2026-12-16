@@ -8,18 +8,18 @@ import { FILTERS, projects, mobileProjects } from '../data/projects.js';
 function MobileCard({ m }) {
   return (
     <article className="card">
-      <Link to="/mobile" className="card-media" tabIndex={-1} aria-hidden="true">
-        <img src={m.artwork[0].src} alt="" loading="lazy" />
+      <Link to="/mobile" className="card-media is-showcase" tabIndex={-1} aria-hidden="true">
+        <img src={m.showcase} alt="" loading="lazy" />
       </Link>
       <div className="card-body">
         <div className="kicker">{m.category}</div>
         <h3><Link to="/mobile">{m.name}</Link></h3>
-        <span className="status dev">{m.kind} · in development</span>
+        <span className="status">{m.kind} · live</span>
         <p>{m.summary}</p>
-        <Tags items={['Flutter', 'Dart', 'Riverpod', 'Express', 'Prisma', 'MySQL']} />
+        <Tags items={['React', 'Node.js', 'Express', 'WebSocket', 'PostgreSQL']} />
         <div className="card-foot">
           <Link className="btn sm" to="/mobile">Mobile case study <Icon name="arrow" size={15} /></Link>
-          <ExternalLink href={m.repoUrl} className="btn sm outline" icon="github">GitHub</ExternalLink>
+          <ExternalLink href={m.liveUrl} className="btn sm outline">Live site</ExternalLink>
         </div>
       </div>
     </article>

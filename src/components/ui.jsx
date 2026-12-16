@@ -70,6 +70,18 @@ export function Browser({ src, alt, url, caption, zoom = true, eager = false }) 
   );
 }
 
+/* Desktop + tablet + phone mockup built from real screenshots */
+export function Showcase({ src, alt, caption, eager = false }) {
+  const open = useContext(LightboxContext);
+  const img = <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1600" height="1200" />;
+  return (
+    <figure className="showcase">
+      {open ? <button type="button" className="zoomable" onClick={() => open({ src, caption: caption || alt })} aria-label={`Enlarge: ${alt}`}>{img}</button> : img}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export function Phone({ src, alt, caption }) {
   return (
     <figure>
@@ -141,8 +153,8 @@ export function ProjectCard({ p }) {
   const allTech = Object.values(p.stack).flat();
   return (
     <article className="card">
-      <Link to={`/projects/${p.slug}`} className="card-media" tabIndex={-1} aria-hidden="true">
-        <img src={p.cover} alt="" loading="lazy" decoding="async" width="1400" height="875" />
+      <Link to={`/projects/${p.slug}`} className={`card-media ${p.showcase ? 'is-showcase' : ''}`} tabIndex={-1} aria-hidden="true">
+        <img src={p.showcase || p.cover} alt="" loading="lazy" decoding="async" width="1400" height="875" />
       </Link>
       <div className="card-body">
         <div className="kicker">{p.category}</div>

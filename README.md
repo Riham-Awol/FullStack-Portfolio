@@ -11,7 +11,7 @@ A React + Vite portfolio for web and mobile application development. It is separ
 | `#/` | Hero, intro, what I build, 4 featured case studies, engineering snapshot, toolkit, process, additional projects |
 | `#/work` | All projects with category and technology filters (shareable through `?filter=` and `?tech=`) |
 | `#/web` | Web applications |
-| `#/mobile` | Native Flutter app, installable apps (Android TWA, PWA), responsive web |
+| `#/mobile` | Mawaddah (mobile-first matrimonial platform), installable apps (Android TWA, PWA), responsive web |
 | `#/projects/:slug` | 14-section case study for each project (architecture diagram, security, decisions, screenshots) |
 | `#/skills` · `#/experience` · `#/about` · `#/contact` | Skills (used / working knowledge / learning), employment, about and process, contact form |
 | `#/cv` | Printable CV, exported to `public/Riham-Awol-Full-Stack-Developer-CV.pdf` |

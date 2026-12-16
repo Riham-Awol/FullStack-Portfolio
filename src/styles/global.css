@@ -654,3 +654,17 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
   .hero .lead { font-size: 14.5px; line-height: 1.5; }
   .hero .socials { display: none; }
 }
+
+/* Responsive mockups (desktop + tablet + phone from real screenshots) */
+.showcase { margin: 0; }
+.showcase button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.showcase img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--ink); border-radius: 14px; }
+.showcase figcaption { font-size: 12.5px; color: var(--gray-ink); margin-top: 8px; }
+.card-media.is-showcase { aspect-ratio: 4 / 3; }
+.card-media.is-showcase img { object-position: center; }
+.gallery .shot { aspect-ratio: 4 / 3; }
+.gallery .shot img { object-position: center; }
+.mobile-cover { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: end; }
+.mobile-cover .phone { width: 260px; max-width: 100%; }
+@media (max-width: 999px) { .mobile-cover .phone { width: 220px; } }
+@media (max-width: 640px) { .mobile-cover { grid-template-columns: 1fr; justify-items: center; } }

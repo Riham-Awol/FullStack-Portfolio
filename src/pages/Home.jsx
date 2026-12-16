@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { Browser, ExternalLink, Reveal, ResultBar, Steps, TitleStack, useInView, usePageMeta } from '../components/ui.jsx';
+import { Browser, Showcase, ExternalLink, Reveal, ResultBar, Steps, TitleStack, useInView, usePageMeta } from '../components/ui.jsx';
 import { projects, mobileProjects, moreProjects } from '../data/projects.js';
 import { profile, process } from '../data/profile.js';
 
@@ -100,7 +100,7 @@ const BUILD = [
   { title: 'SaaS platforms', img: './img/taskflow/finance.webp', to: '/projects/taskflow', text: 'Multi-tenant apps with roles, billing data, audit trails and reporting.' },
   { title: 'E-commerce', img: './img/bevsupply/bulk-tier.webp', to: '/projects/bevsupply', text: 'Catalogues, carts with bulk pricing, Stripe checkout and order tracking.' },
   { title: 'AI applications', img: './img/brandai/landing.webp', to: '/projects/brandai', text: 'AI workflows with structured output, provider fallbacks and versioning.' },
-  { title: 'Mobile apps', img: './img/littleethiopia/buna-cover.webp', to: '/mobile', text: 'Flutter apps, installable PWAs and Android packaging.' },
+  { title: 'Mobile apps', img: './img/responsive/mawaddah.webp', to: '/mobile', text: 'Mobile-first web apps, installable PWAs and Android packaging.' },
   { title: 'Backend & APIs', img: './img/paysure/dashboard.webp', to: '/projects/paysure', text: 'Validated REST APIs, background jobs, file pipelines and database safeguards.' },
   { title: 'Discovery & data apps', img: './img/cinevault/details.webp', to: '/projects/cinevault', text: 'Third-party API integration with caching, normalisation and resilience.' },
 ];
@@ -150,9 +150,13 @@ function Feature({ p, index, flip }) {
           {p.repoUrl && <ExternalLink href={p.repoUrl} className="btn outline" icon="github">Code</ExternalLink>}
         </div>
       </div>
-      <div className="feature-media mosaic">
-        {shots.map((s) => <Browser key={s.src} src={s.src} alt={`${p.name}: ${s.caption}`} url={p.liveUrl} />)}
-      </div>
+      {p.showcase ? (
+        <div className="feature-media"><Showcase src={p.showcase} alt={`${p.name} on desktop, tablet and phone`} /></div>
+      ) : (
+        <div className="feature-media mosaic">
+          {shots.map((s) => <Browser key={s.src} src={s.src} alt={`${p.name}: ${s.caption}`} url={p.liveUrl} />)}
+        </div>
+      )}
     </Reveal>
   );
 }
@@ -178,7 +182,7 @@ function Snapshot() {
     { l: 'Commerce & marketplaces', n: 2, c: '#4263EB' },
     { l: 'Consumer web apps', n: 2, c: '#A78BFA' },
     { l: 'Business systems', n: 2, c: '#858B98' },
-    { l: 'Native mobile', n: 1, c: '#c9bdfb' },
+    { l: 'Mobile-first platform', n: 1, c: '#c9bdfb' },
     { l: 'Websites', n: 1, c: '#dcd8cf' },
   ];
   const total = types.reduce((s, x) => s + x.n, 0);
@@ -244,7 +248,6 @@ function Snapshot() {
               <div><span className="stat-big">66</span><small>Yora Beauty: bookings, ledger, messaging, ads</small></div>
               <div><span className="stat-big">63</span><small>TaskFlow: projects, finance, audit</small></div>
               <div><span className="stat-big">59</span><small>Brand AI: workspaces, studios, versions</small></div>
-              <div><span className="stat-big">53</span><small>Little Ethiopia: stories, translations, profiles</small></div>
             </div>
           </div>
         </div>
@@ -351,7 +354,7 @@ export default function Home() {
             <TitleStack script="Featured" center id="featured-title">Case studies</TitleStack>
           </div>
           {featured.map((p, i) => <Feature key={p.slug} p={p} index={i + 1} flip={i % 2 === 1} />)}
-          <div className="center"><Link className="btn" to="/work">See all {projects.length + 1} projects <Icon name="arrow" size={16} /></Link></div>
+          <div className="center"><Link className="btn" to="/work">See all {projects.length + mobileProjects.length} projects <Icon name="arrow" size={16} /></Link></div>
         </div>
       </section>
       <Snapshot />

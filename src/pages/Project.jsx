@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { Browser, Diagram, ExternalLink, Phone, ResultBar, Steps, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
+import { Browser, Showcase, Diagram, ExternalLink, Phone, ResultBar, Steps, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
 import { projects, getProject } from '../data/projects.js';
 import NotFound from './NotFound.jsx';
 
@@ -50,7 +50,9 @@ export default function Project() {
                 {p.repoUrl ? <ExternalLink href={p.repoUrl} className="btn outline" icon="github">GitHub repository</ExternalLink> : <span className="tag">{p.repoNote}</span>}
               </div>
             </div>
-            <Browser src={p.cover} alt={`${p.name}: ${p.gallery[0].caption}`} url={p.liveUrl} eager />
+            {p.showcase
+              ? <Showcase src={p.showcase} alt={`${p.name} on desktop, tablet and phone`} caption="Real screenshots at desktop, tablet and phone sizes" eager />
+              : <Browser src={p.cover} alt={`${p.name}: ${p.gallery[0].caption}`} url={p.liveUrl} eager />}
           </div>
         </div>
       </header>

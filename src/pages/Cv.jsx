@@ -52,7 +52,7 @@ export default function Cv() {
       </section>
 
       <section>
-        <h2>Selected projects (independent, built end to end)</h2>
+        <h2>Selected projects (built end to end)</h2>
         {featured.map((p) => (
           <div className="cv-item" key={p.slug}>
             <div className="cv-row"><b>{p.name}: {p.category}</b><span>{p.liveUrl ? new URL(p.liveUrl).host : p.status.split(':')[0]}</span></div>
@@ -60,8 +60,8 @@ export default function Cv() {
           </div>
         ))}
         <div className="cv-item">
-          <div className="cv-row"><b>{le.name}: Flutter mobile app + React admin + Express API</b><span>In development</span></div>
-          <p>Children’s cultural storytelling app in English, Amharic and Afaan Oromoo. <i>Flutter · Riverpod · Dio · Express · Prisma · MySQL · GitHub Actions</i></p>
+          <div className="cv-row"><b>{le.name}: {le.category}</b><span>{new URL(le.liveUrl).host}</span></div>
+          <p>{le.summary} <i>React · Node.js · Express · WebSocket · PostgreSQL</i></p>
         </div>
       </section>
 
