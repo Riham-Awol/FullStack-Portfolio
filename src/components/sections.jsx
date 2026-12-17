@@ -7,20 +7,39 @@ import { profile, experience, education, skills } from '../data/profile.js';
 
 /* Sections shared by the home page and the dedicated pages */
 
+const liveCount = projects.filter((p) => p.liveUrl).length;
+
 export function AboutSection({ more = true }) {
+  const stats = [
+    [projects.length, 'Projects built'],
+    [clientProjects.length, 'Paid client projects'],
+    [liveCount, 'Live applications'],
+  ];
   return (
-    <section className="section" id="about" aria-labelledby="about-title">
-      <div className="wrap intro-grid">
-        <Reveal className="portrait" style={{ padding: 0 }}>
-          <div className="arch"><img src={profile.photo} alt="Portrait of Riham Awol" width="600" height="600" loading="lazy" /></div>
-        </Reveal>
+    <section className="section dark who" id="about" aria-labelledby="about-title">
+      <div className="wrap who-grid">
         <Reveal>
-          <TitleStack script="About" id="about-title">Me</TitleStack>
-          {profile.intro.slice(0, 2).map((p) => <p key={p} style={{ fontSize: 17 }}>{p}</p>)}
-          <div className="btn-row" style={{ marginTop: 22 }}>
-            <a className="btn" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
+          <TitleStack script="About" id="about-title">Who am I</TitleStack>
+          {profile.intro.slice(0, 2).map((p) => <p key={p} className="who-text">{p}</p>)}
+          <div className="stat-row">
+            {stats.map(([n, l]) => <div className="stat-box" key={l}><b>{n}</b><small>{l}</small></div>)}
+          </div>
+          <div className="logo-strip" aria-label="Paid client projects">
+            {clientProjects.map((p) => (
+              <Link key={p.slug} to={`/projects/${p.slug}`} className="logo-chip">
+                {p.logo && <img src={p.logo} alt="" width="26" height="26" loading="lazy" />}
+                <span>{p.clientName || p.name}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="btn-row" style={{ marginTop: 26 }}>
+            <a className="btn blue" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
             {more && <Link className="btn outline" to="/about">More about me <Icon name="arrow" size={15} /></Link>}
           </div>
+        </Reveal>
+        <Reveal className="who-photo">
+          <img src={profile.photo} alt="Portrait of Riham Awol" width="600" height="600" loading="lazy" />
+          <span className="script">get to know me</span>
         </Reveal>
       </div>
     </section>
@@ -89,7 +108,7 @@ export function ExperienceSection() {
 
 export function SkillsSection() {
   return (
-    <section className="section alt" id="skills" aria-labelledby="skills-title">
+    <section className="section dark" id="skills" aria-labelledby="skills-title">
       <div className="wrap">
         <TitleStack script="What I use" id="skills-title">Skills</TitleStack>
         <div className="dash" style={{ marginTop: 28 }}>
@@ -130,13 +149,14 @@ export function ProjectTiles({ limit }) {
             <Link to={`/projects/${p.slug}`} className="tile-shot" tabIndex={-1} aria-hidden="true">
               <img src={p.tablet || p.cover} alt="" loading="lazy" width="900" height="1200" />
             </Link>
+            <div className="tile-band">{p.client ? `Client · ${p.clientName || p.name}` : p.category}</div>
             <div className="tile-body">
               <h3 className={p.logo ? 'with-logo' : ''}>
                 {p.logo && <img className="proj-logo sm" src={p.logo} alt={`${p.clientName || p.name} logo`} width="26" height="26" loading="lazy" />}
                 <span>{p.name}</span>
                 {p.client && <span className="paid-dot">Paid</span>}
               </h3>
-              <p className="tile-cat">{p.category}</p>
+              <p className="tile-cat">{p.summary || p.tagline || ''}</p>
               <div className="tile-actions">
                 <Link className="btn sm" to={`/projects/${p.slug}`}>Details <Icon name="arrow" size={14} /></Link>
                 {p.liveUrl && <a className="btn sm outline" href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live <Icon name="external" size={13} /></a>}
