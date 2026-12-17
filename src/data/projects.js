@@ -58,10 +58,11 @@ export const projects = [
       'Every mutation goes through a Zod-validated server action that loads the org context and re-checks permissions and tenant scope on the server, inside a transaction that also writes the audit trail.',
     steps: ['Model', 'Scope', 'Secure', 'Verify'],
     results: [
-      { value: '165', label: 'unit & integration tests' },
-      { value: '170', label: 'end-to-end checks' },
-      { value: '9', label: 'organization roles' },
+      { value: '165/165', label: 'unit & integration tests passing' },
+      { value: '170', label: 'smoke-test checks (last recorded run)' },
+      { value: '9', label: 'default organization roles' },
     ],
+    resultsNote: 'Re-run on 17 Dec 2026: 86 unit and 79 integration tests (real PostgreSQL 16) all pass. The 63 Prisma models, 9 default roles and 6 append-only database triggers were counted in the repository. The 170 checks come from the Playwright smoke script’s last recorded run.',
     features: [
       'Projects with Kanban, table, calendar, timeline and Gantt views',
       'Task assignment with append-only assignment history and required reasons for deadline changes',
@@ -158,7 +159,7 @@ export const projects = [
       'Orders start as payment pending and go to Stripe’s hosted page. A webhook confirms payment, and unpaid card orders are cancelled after 30 minutes with their stock released.',
     steps: ['Catalogue', 'Cart', 'Checkout', 'Fulfil'],
     results: [
-      { value: '8', label: 'roles enforced by RBAC' },
+      { value: '8', label: 'user roles in the RBAC model' },
       { value: '3', label: 'hosted services' },
       { value: '30 min', label: 'unpaid-order release' },
     ],
@@ -413,7 +414,7 @@ export const projects = [
     problem:
       'Women facing violence often cannot safely keep a support app on a phone that someone else checks, may not read easily, and are asked to retell their story many times.',
     solution:
-      'A mobile web app that installs and looks like a calculator until a PIN is typed. It offers voice guidance in four languages, anonymous encrypted reports, an evidence vault and a caseworker dashboard.',
+      'A mobile web app that installs and looks like a calculator until a PIN is typed. It offers voice guidance in English, Amharic and Afaan Oromoo (the AI assistant also answers in Tigrinya), anonymous encrypted reports, an evidence vault and a caseworker dashboard.',
     users: ['Women and girls in Ethiopia', 'Witnesses reporting on someone’s behalf', 'Caseworkers and responders'],
     challenge:
       'Make reporting safe for a person whose phone may be watched, and keep identifying information away from the AI.',
@@ -421,7 +422,7 @@ export const projects = [
       'A calculator disguise, quick exit and auto-locking vault on the client, AES-256-GCM encryption of reports on the server, and AI triage that never receives the survivor’s name or phone number.',
     steps: ['Disguise', 'Report', 'Triage', 'Support'],
     results: [
-      { value: '4', label: 'languages incl. Amharic' },
+      { value: '3', label: 'interface & voice languages (EN · AM · OM)' },
       { value: 'AES-256', label: 'report encryption' },
       { value: 'SHA-256', label: 'evidence fingerprints' },
     ],
@@ -510,7 +511,7 @@ export const projects = [
       'A unique index per business, provider and reference, a processing lock with a 60-second expiry, and database triggers that only allow VERIFIED when it is linked to a verified, immutable attempt.',
     steps: ['Upload', 'Extract', 'Verify', 'Audit'],
     results: [
-      { value: '145/145', label: 'integration tests (Phase 5)' },
+      { value: '145/145', label: 'integration tests (Phase 5 test report)' },
       { value: '24/24', label: 'receipt E2E checks' },
       { value: '7', label: 'explicit verification outcomes' },
     ],
@@ -661,13 +662,13 @@ const fiveC = {
   name: '5C Mentorship',
   script: 'Learn & earn',
   display: 'Mentorship',
-  category: 'Mentorship marketplace · web, iOS & Android',
+  category: 'Mentorship marketplace · web + Flutter app',
   tags: ['web', 'fullstack', 'mobile', 'client'],
   client: true,
   clientName: '5C Mentorship',
   roleLabel: 'Full-stack developer',
   summary:
-    'A mentorship platform where mentors create and run programs, mentees discover and join them, and sponsors fund mentees who cannot pay. Admins review programs, manage users and handle payouts. It runs on the web and as a Flutter app for iOS and Android, all on one API.',
+    'A mentorship platform where mentors create and run programs, mentees discover and join them, and sponsors fund mentees who cannot pay. Admins review programs, manage users and handle payouts. It runs on the web and in a Flutter mobile app with Android and iOS targets, all on one API.',
   liveUrl: 'https://www.5c-mentorship.com',
   repoUrl: null,
   repoNote: 'Client project: the repository is private.',
@@ -683,13 +684,25 @@ const fiveC = {
     { src: img('5c/admin-dashboard'), caption: 'Admin dashboard' },
   ],
   mobile: [img('5c/mobile-home'), img('5c/mobile-search'), img('5c/mobile-program')],
+  mobileLabel: 'The web app on a phone',
+  app: {
+    title: 'The Flutter app',
+    note: 'Rendered from the app’s own Flutter code at iPhone size (390 × 844), using the demo data of its test backend. These are not store builds.',
+    screens: [
+      { src: './img/5c/app-login.webp', caption: 'Log in' },
+      { src: './img/5c/app-mentee-home.webp', caption: 'Mentee home: joined programs' },
+      { src: './img/5c/app-explore.webp', caption: 'Explore programs, free and paid' },
+      { src: './img/5c/app-program.webp', caption: 'Program page: paid content is locked until the fee is paid' },
+      { src: './img/5c/app-profile.webp', caption: 'Profile, payments and account settings' },
+    ],
+  },
   stack: {
     Frontend: ['React 18', 'Vite', 'React Router', 'Redux Toolkit', 'Tailwind CSS', 'Radix UI', 'FullCalendar'],
     Backend: ['Node.js', 'Express', 'Socket.IO', 'Joi validation', 'JWT', 'bcrypt', 'Helmet', 'express-rate-limit', 'node-cron'],
     Database: ['MongoDB'],
     Mobile: ['Flutter', 'Provider', 'Dio', 'socket_io_client', 'Firebase Cloud Messaging'],
     Payments: ['Stripe', 'PayPal'],
-    Infrastructure: ['Vercel (web)', 'Render (API)', 'Codemagic (iOS & Android builds)', 'Docker Compose'],
+    Infrastructure: ['Vercel (web)', 'Render (API)', 'Codemagic pipelines for TestFlight & Google Play (configured)', 'Docker Compose'],
     Testing: ['Playwright (unit, API, E2E, cross-browser)', 'Postman / Newman', 'k6', 'OWASP ZAP'],
   },
   problem:
@@ -703,10 +716,11 @@ const fiveC = {
     'A written test workbook drove the fixes: each defect was logged, fixed, and retested, followed by regression runs and a release gate agreed with the client.',
   steps: ['Test', 'Fix', 'Retest', 'Release'],
   results: [
-    { value: '37/37', label: 'E2E cases passing after fixes' },
+    { value: '38/38', label: 'regression cases passing (latest run)' },
     { value: '281', label: 'defects fixed and closed' },
     { value: '12/12', label: 'release-gate criteria met' },
   ],
+  resultsNote: 'From the project’s QA reports (regression REG-003). The Flutter app’s 120 widget and API tests were re-run on 17 Dec 2026 and all pass.',
   features: [
     'Programs with cover images, departments and subjects, free trials and activation fees',
     'Scheduled live sessions with a calendar view and shared materials',
@@ -717,7 +731,7 @@ const fiveC = {
     'In-app, email and push notifications (Firebase Cloud Messaging)',
     'Issue reporting with screenshots and account-removal requests',
     'Admin portal: users, program review, finance, reports and monitoring',
-    'Flutter app for iOS and Android on the same API',
+    'Flutter app (Android and iOS targets, about 30 screens) on the same API, with 120 widget and API tests',
   ],
   role:
     'Paid freelance work for the client: development across the web app, API and mobile app, the test workbook and the fixes it led to, and the handover documents (user manuals, QA report, go-live and hosting guides).',
@@ -784,6 +798,7 @@ const mawaddah = {
     { value: '24', label: 'API assertions, 0 failed' },
     { value: '4', label: 'browsers passed the golden path' },
   ],
+  resultsNote: 'Counts copied from the job logs of the CI run on 27 Nov 2026 (commit 0d0e891).',
   features: [
     'Several matrimonial sites from one deployment, each with its own link, branding, members, matchmakers and admin',
     'Every record is scoped to its site: members never see another site’s members, matches or messages',

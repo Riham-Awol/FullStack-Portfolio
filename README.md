@@ -74,12 +74,17 @@ Commit and push to `main`, and the site redeploys automatically.
 
 - **The site shows a blank page or a 404:** check that Settings → Pages → Source is **GitHub Actions**, not "Deploy from a branch".
 - **The workflow fails at `npm ci`:** make sure `package-lock.json` is committed.
+- **The deploy job fails with "Branch main is not allowed to deploy to github-pages due to environment protection rules":** the `github-pages` environment only accepts its allowed branches (by default, the repository's default branch). Make `main` the default branch (Settings → General → Default branch) or add `main` under Settings → Environments → github-pages → Deployment branches and tags, then re-run the workflow.
 - **Old content still shows:** GitHub Pages caches for a few minutes. Hard-refresh the page (Ctrl+Shift+R).
 - **Images are missing:** paths must start with `./img/...` and the file must exist in `public/img/`.
 
 ## Contact form
 
 GitHub Pages has no server, so the form does not send email itself. It validates the enquiry, then offers **Gmail**, **Outlook**, the visitor's **email app** (`mailto:`) or **Copy text**. Nothing is stored. To receive submissions directly, connect a form service (for example Formspree) and post the form there.
+
+## How the project claims were checked
+
+Figures on the case studies come from the project repositories. Where a number comes from a past run (a CI log or a test report) the case study says so under its results. Mobile projects are labelled by how they are built (Flutter, Android Trusted Web Activity, PWA or responsive web), and the Mobile page only shows platform labels that a build or file in the repository supports. The 5C Mentorship app screens are rendered from the Flutter code with the demo data of its test backend.
 
 ## Content rules
 

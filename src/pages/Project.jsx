@@ -90,6 +90,7 @@ export default function Project() {
             <p>{p.summary}</p>
             {p.steps && <Steps steps={p.steps} />}
             {p.results && <ResultBar results={p.results} />}
+            {p.resultsNote && <p className="muted result-note">{p.resultsNote}</p>}
           </S>
           {has.problem && <S id="problem" n={++n} title="Problem statement"><p>{p.problem}</p>{p.challenge && <><h3>Core challenge</h3><p>{p.challenge}</p></>}</S>}
           {has.solution && <S id="solution" n={++n} title="Solution"><p>{p.solution}</p>{p.approach && <><h3>Approach</h3><p>{p.approach}</p></>}</S>}
@@ -123,8 +124,15 @@ export default function Project() {
             </div>
             {p.mobile?.length > 0 && (
               <>
-                <h3 style={{ marginTop: 32 }}>On a phone</h3>
+                <h3 style={{ marginTop: 32 }}>{p.mobileLabel || 'On a phone'}</h3>
                 <div className="phone-row">{p.mobile.map((m, i) => <Phone key={m} src={m} alt={`${p.name} on a phone, screen ${i + 1}`} />)}</div>
+              </>
+            )}
+            {p.app && (
+              <>
+                <h3 style={{ marginTop: 32 }}>{p.app.title}</h3>
+                <p className="muted">{p.app.note}</p>
+                <div className="phone-row">{p.app.screens.map((m) => <Phone key={m.src} src={m.src} alt={`${p.name} app: ${m.caption}`} caption={m.caption} />)}</div>
               </>
             )}
           </S>

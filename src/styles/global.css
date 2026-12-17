@@ -802,3 +802,25 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 .pill { background: var(--pink-soft); }
 .pill.paid { background: var(--ink); color: var(--pink); }
 .cta .title-stack .display { font-size: clamp(64px, 11vw, 150px); }
+.result-note { font-size: 13px; margin: 10px 0 0; }
+
+/* ---------- Mobile page: facts and at-a-glance table ---------- */
+.app-facts { margin: 18px 0; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); overflow: hidden; }
+.app-labels { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: var(--pink); border-bottom: 2px solid var(--ink); }
+.pill.sm-pill { font-size: 10.5px; padding: 3px 10px; background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.pill.paid.sm-pill { background: var(--ink); color: var(--pink); }
+.app-facts dl { margin: 0; display: grid; }
+.app-facts dl > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.app-facts dl > div:first-child { border-top: 0; }
+.app-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-ink); padding-top: 2px; }
+.app-facts dd { margin: 0; }
+.app-facts a { font-weight: 700; color: var(--blue); }
+.glance-scroll { overflow-x: auto; border: 2px solid var(--ink); border-radius: 12px; }
+.glance { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 14px; background: var(--card); }
+.glance th, .glance td { text-align: left; padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.glance thead th { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-top: 0; }
+.glance tbody th a { font-weight: 800; color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+.app-row { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+.app-row figure { scroll-snap-align: start; flex: none; }
+@media (max-width: 520px) { .app-facts dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.cv h2, .cv-title { color: var(--ink); }
