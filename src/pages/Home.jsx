@@ -8,6 +8,7 @@ function Hero() {
   return (
     <section className="hero">
       <div className="wrap hero-v">
+        <img className="hero-bow" src="./img/decor/bow.webp" alt="" aria-hidden="true" width="520" height="763" />
         <div className="hero-top">
           <p className="eyebrow">Portfolio · {profile.location.split(' · ')[0]}</p>
         </div>
