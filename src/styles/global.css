@@ -963,3 +963,53 @@ body { background: var(--paper); color: var(--ink); }
 .hero-title .script { margin-bottom: -.3em; text-shadow: 3px 3px 0 var(--bg), -3px -3px 0 var(--bg), 3px -3px 0 var(--bg), -3px 3px 0 var(--bg); }
 .section.alt { --halo: var(--paper-2); }
 .dark .title-stack .script, .dark-card .script { text-shadow: none; }
+
+/* ---------- Nav with a Projects dropdown ---------- */
+.drop-btn { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; border-radius: 8px; border: 0; background: none; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.drop-btn:hover { background: var(--paper-2); }
+.drop-btn.active { color: var(--blue); }
+.drop-btn .caret { font-size: 10px; transition: transform .2s; }
+.nav-drop { position: relative; }
+.nav-drop.is-open .caret { transform: rotate(180deg); }
+.drop-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px; display: none; flex-direction: column; padding: 8px; background: var(--card); border-radius: 14px; box-shadow: 0 18px 36px -16px rgba(43, 37, 34, .4); z-index: 60; }
+.drop-menu::before { content: ''; position: absolute; inset: -8px 0 auto 0; height: 8px; }
+.nav-drop.is-open .drop-menu { display: flex; }
+.drop-menu a { padding: 10px 12px; }
+@media (max-width: 1060px) {
+  .nav-drop { display: flex; flex-direction: column; }
+  .drop-btn { padding: 14px 8px; font-size: 14px; border-bottom: 1px solid var(--line); border-radius: 0; justify-content: space-between; width: 100%; }
+  .drop-btn .caret { display: none; }
+  .drop-menu { position: static; display: flex; box-shadow: none; background: none; padding: 0 0 0 16px; min-width: 0; }
+  .drop-menu a { font-size: 13.5px; }
+}
+
+/* ---------- Experience cards: tinted side column with a badge ---------- */
+.job-side { background: var(--paper-2); border-radius: 12px; padding: 18px; align-self: stretch; }
+.org-badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--pink); color: var(--ink); font-family: var(--display); font-size: 22px; letter-spacing: .02em; margin-bottom: 14px; overflow: hidden; }
+.org-badge img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.job { padding: 18px 28px 18px 18px; }
+
+/* ---------- Skills and About: slightly darker soft cards ---------- */
+.soft-card { background: var(--paper-2); }
+.skill-cards { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.h-sub.sm { font-size: 15px; }
+.skill-cards .qual-list li { font-size: 14px; }
+.about-stack { display: grid; gap: 14px; }
+.about-p { font-size: 16.5px; margin: 0 0 12px; }
+.about-p:last-child { margin-bottom: 0; }
+.care-grid { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.care-grid li { display: flex; gap: 12px; background: var(--card); border-radius: 14px; padding: 14px; }
+.care-grid p { margin: 4px 0 0; font-size: 14px; color: var(--gray-ink); }
+.edu-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.edu-mini > div { display: flex; flex-direction: column; gap: 2px; background: var(--card); border-radius: 14px; padding: 14px 16px; }
+.edu-mini .when { font-family: var(--mono); font-size: 12px; color: var(--gray-ink); }
+.process-sec { padding-bottom: 72px; }
+.process-sec .dark-card { padding: clamp(28px, 5vw, 60px); }
+@media (max-width: 900px) { .skill-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .care-grid, .edu-mini { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .job { padding: 14px 18px 20px 14px; }
+  .job-side { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 12px; }
+  .job-side .org-badge { grid-row: span 3; margin: 0; }
+}
+.about-grid { align-items: start; } .about-grid > .portrait { position: sticky; top: 96px; } @media (max-width: 1000px) { .about-grid > .portrait { position: static; max-width: 340px; margin-inline: auto; } }

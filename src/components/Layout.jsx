@@ -5,19 +5,24 @@ import { LightboxProvider } from './ui.jsx';
 import { profile } from '../data/profile.js';
 
 const NAV = [
-  ['/projects', 'Projects'],
-  ['/web', 'Web Apps'],
-  ['/mobile', 'Mobile'],
-  ['/skills', 'Skills'],
+  ['/', 'Home'],
+  ['/about', 'About me'],
   ['/experience', 'Experience'],
-  ['/about', 'About'],
+  ['/skills', 'Skills'],
+];
+const PROJECT_LINKS = [
+  ['/projects', 'All projects'],
+  ['/web', 'Web apps'],
+  ['/mobile', 'Mobile apps'],
 ];
 
 function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [drop, setDrop] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => { setOpen(false); setDrop(false); }, [pathname]);
+  const inProjects = ['/projects', '/web', '/mobile'].some((p) => pathname === p || pathname.startsWith('/projects/'));
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -25,11 +30,11 @@ function Header() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => {
-    if (!open) return;
-    const k = (e) => e.key === 'Escape' && setOpen(false);
+    if (!open && !drop) return;
+    const k = (e) => { if (e.key === 'Escape') { setOpen(false); setDrop(false); } };
     document.addEventListener('keydown', k);
     return () => document.removeEventListener('keydown', k);
-  }, [open]);
+  }, [open, drop]);
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="wrap">
@@ -42,9 +47,19 @@ function Header() {
         </button>
         <nav id="site-nav" className={`nav ${open ? 'open' : ''}`} aria-label="Main">
           {NAV.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
           ))}
-          <NavLink to="/contact" className="btn sm">Hire me</NavLink>
+          <div className={`nav-drop ${drop ? 'is-open' : ''}`} onMouseEnter={() => setDrop(true)} onMouseLeave={() => setDrop(false)}>
+            <button type="button" className={`drop-btn ${inProjects ? 'active' : ''}`} aria-expanded={drop} aria-controls="projects-menu" onClick={() => setDrop((d) => !d)}>
+              Projects <span className="caret" aria-hidden="true">▾</span>
+            </button>
+            <div className="drop-menu" id="projects-menu">
+              {PROJECT_LINKS.map(([to, label]) => (
+                <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
+              ))}
+            </div>
+          </div>
+          <NavLink to="/contact" className="btn sm">Contact</NavLink>
         </nav>
       </div>
     </header>

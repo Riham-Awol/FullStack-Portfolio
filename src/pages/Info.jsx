@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { Reveal, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
+import { OrgBadge, Reveal, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
 import { projects, clientProjects } from '../data/projects.js';
 import { profile, experience, additionalExperience, education, skills, process } from '../data/profile.js';
 
@@ -43,30 +43,32 @@ export function Skills() {
           </div>
         </div>
       </section>
-      <section className="section alt">
-        <div className="wrap platform-grid">
-          <div>
+      <section className="section" style={{ paddingTop: 24 }}>
+        <div className="wrap skill-cards">
+          <Reveal className="bcard soft-card">
             <span className="pill lav">Working knowledge</span>
-            <p className="muted" style={{ marginTop: 14 }}>Used in projects that are in development or in one project so far.</p>
+            <p className="muted" style={{ margin: '12px 0 0' }}>Used in projects that are in development or in one project so far.</p>
             {skills.working.map((g) => (
-              <div key={g.group} style={{ marginTop: 18 }}>
-                <h3 className="h-sub" style={{ fontSize: 16 }}>{g.group}</h3>
+              <div key={g.group} style={{ marginTop: 20 }}>
+                <h3 className="h-sub sm">{g.group}</h3>
                 <Tags items={g.items} />
               </div>
             ))}
-          </div>
-          <div>
+          </Reveal>
+          <Reveal className="bcard soft-card">
             <span className="pill ghost">Currently learning</span>
-            <ul className="ticks" style={{ marginTop: 20 }}>{skills.learning.map((l) => <li key={l}>{l}</li>)}</ul>
-            <h3 className="h-sub" style={{ marginTop: 36, fontSize: 16 }}>Engineering practices</h3>
-            <Tags items={skills.practices} />
-          </div>
+            <ul className="qual-list">{skills.learning.map((l) => <li key={l}><span className="qi"><Icon name="spark" size={17} /></span>{l}</li>)}</ul>
+          </Reveal>
+          <Reveal className="bcard soft-card">
+            <span className="pill">Engineering practices</span>
+            <ul className="qual-list">{skills.practices.map((l) => <li key={l}><span className="qi"><Icon name="check" size={17} /></span>{l}</li>)}</ul>
+          </Reveal>
         </div>
       </section>
-      <section className="section cta">
-        <div className="wrap">
-          <p className="lead">See these skills in context: each case study lists the exact stack and why it was chosen.</p>
-          <div className="btn-row"><Link className="btn" to="/projects">Explore projects <Icon name="arrow" size={16} /></Link></div>
+      <section className="section cta" style={{ paddingTop: 32 }}>
+        <div className="wrap center">
+          <p className="lead" style={{ marginInline: 'auto' }}>See these skills in context: each case study lists the exact stack and why it was chosen.</p>
+          <div className="btn-row" style={{ justifyContent: 'center', marginTop: 20 }}><Link className="btn" to="/projects">Explore projects <Icon name="arrow" size={16} /></Link></div>
         </div>
       </section>
     </>
@@ -84,7 +86,8 @@ export function Experience() {
           <div className="timeline">
             {experience.map((j) => (
               <Reveal className="job" key={j.company}>
-                <div>
+                <div className="job-side">
+                  <OrgBadge name={j.company} logo={j.logo} />
                   <div className="when">{j.period}</div>
                   <div className="kicker" style={{ marginTop: 6 }}>{j.type}</div>
                 </div>
@@ -100,7 +103,7 @@ export function Experience() {
 
           <div style={{ marginTop: 56 }}><span className="pill paid">Paid client projects</span></div>
           <div className="job soft" style={{ marginTop: 24 }}>
-            <div><div className="when">Freelance</div><div className="kicker" style={{ marginTop: 6 }}>Paid client work</div></div>
+            <div className="job-side"><OrgBadge name="Freelance" icon={<Icon name="layers" size={24} />} /><div className="when">Freelance</div><div className="kicker" style={{ marginTop: 6 }}>Paid client work</div></div>
             <div>
               <h3>Web & mobile products for clients</h3>
               <ul className="client-list">
@@ -116,7 +119,7 @@ export function Experience() {
 
           <div style={{ marginTop: 56 }}><span className="pill lav">Independent projects</span></div>
           <div className="job soft" style={{ marginTop: 24 }}>
-            <div><div className="when">Ongoing</div><div className="kicker" style={{ marginTop: 6 }}>Self-directed</div></div>
+            <div className="job-side"><OrgBadge name="Independent" icon={<Icon name="rocket" size={24} />} /><div className="when">Ongoing</div><div className="kicker" style={{ marginTop: 6 }}>Self-directed</div></div>
             <div>
               <h3>Full-stack & mobile products</h3>
               <p style={{ marginTop: 6 }}>I designed and built {projects.length - clientProjects.length} applications of my own end to end: SaaS platforms, e-commerce, AI tools, a fintech verification system, a marketplace, an ERP and a community website.</p>
@@ -128,7 +131,7 @@ export function Experience() {
           <div className="timeline">
             {additionalExperience.map((j) => (
               <div className="job soft" key={j.company}>
-                <div><div className="when">{j.period}</div></div>
+                <div className="job-side"><OrgBadge name={j.company} icon={/Freelance/.test(j.company) ? <Icon name="check" size={24} /> : undefined} /><div className="when">{j.period}</div></div>
                 <div><h3>{j.role}</h3><p className="co" style={{ margin: '0 0 8px' }}>{j.company}</p><p className="muted" style={{ margin: 0 }}>{j.note}</p></div>
               </div>
             ))}
@@ -140,42 +143,58 @@ export function Experience() {
   );
 }
 
+const CARE = [
+  ['wallet', 'Practical business problems', 'Payment verification, wholesale ordering, salon bookings and project finances are problems real businesses have.'],
+  ['shield', 'Correctness where it matters', 'Money, permissions and personal data are enforced on the server and often in the database too.'],
+  ['eye', 'Honest software', 'Dashboards are calculated from real data, sample data is labelled, and unfinished features are marked as unfinished.'],
+  ['check', 'Tested and documented', 'Every serious project has automated tests, written docs and a deployment guide.'],
+];
+
 export function About() {
   usePageMeta('About', 'About Riham Awol, a Full-Stack Software Developer with a BSc in Computer Science from HiLCoE.');
   return (
     <>
       <Head crumb="About" script="Hello, I’m" title="Riham Awol" />
       <section className="section tight" style={{ paddingTop: 0 }}>
-        <div className="wrap intro-grid">
+        <div className="wrap intro-grid about-grid">
           <div className="portrait" style={{ padding: 0 }}>
             <div className="arch"><img src={profile.photo} alt="Portrait of Riham Awol" width="600" height="600" /></div>
           </div>
-          <div>
-            {profile.intro.map((p) => <p key={p} style={{ fontSize: 17 }}>{p}</p>)}
-            <h3 className="h-sub" style={{ marginTop: 28 }}>What I care about</h3>
-            <ul className="ticks">
-              <li><b>Practical business problems.</b> Payment verification, wholesale ordering, salon bookings and project finances are problems real businesses have.</li>
-              <li><b>Correctness where it matters.</b> Money, permissions and personal data are enforced on the server and often in the database too.</li>
-              <li><b>Honest software.</b> Dashboards are calculated from real data, sample data is labelled, and unfinished features are marked as unfinished.</li>
-              <li><b>Tested and documented.</b> Every serious project has automated tests, written docs and a deployment guide.</li>
-            </ul>
-            <h3 className="h-sub" style={{ marginTop: 28 }}>Education</h3>
-            {education.map((e) => (
-              <p key={e.school} style={{ margin: '6px 0' }}><b>{e.degree}</b>, {e.school} <span className="muted">· {e.period}</span></p>
-            ))}
-            <div className="btn-row" style={{ marginTop: 24 }}>
+          <div className="about-stack">
+            <div className="bcard soft-card">
+              {profile.intro.map((p) => <p key={p} className="about-p">{p}</p>)}
+            </div>
+            <div className="bcard soft-card">
+              <h3 className="h-sub">What I care about</h3>
+              <ul className="care-grid">
+                {CARE.map(([ic, t, d]) => (
+                  <li key={t}><span className="qi"><Icon name={ic} size={18} /></span><div><b>{t}</b><p>{d}</p></div></li>
+                ))}
+              </ul>
+            </div>
+            <div className="bcard soft-card">
+              <h3 className="h-sub">Education</h3>
+              <div className="edu-mini">
+                {education.map((e) => (
+                  <div key={e.school}><span className="when">{e.period}</span><b>{e.degree}</b><span>{e.school}</span></div>
+                ))}
+              </div>
+            </div>
+            <div className="btn-row">
               <a className="btn" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
               <Link className="btn outline" to="/contact">Get in touch</Link>
             </div>
           </div>
         </div>
       </section>
-      <section className="section dark">
+      <section className="section process-sec">
         <div className="wrap">
-          <TitleStack script="My workflow" size="lg">Development process</TitleStack>
-          <ol className="process" style={{ listStyle: 'none', padding: 0 }}>
-            {process.map((s) => <li className="proc" key={s.n}><span className="n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
-          </ol>
+          <div className="bcard dark-card dark">
+            <TitleStack script="My workflow" size="lg">Development process</TitleStack>
+            <ol className="process" style={{ listStyle: 'none', padding: 0 }}>
+              {process.map((s) => <li className="proc" key={s.n}><span className="n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+            </ol>
+          </div>
         </div>
       </section>
     </>

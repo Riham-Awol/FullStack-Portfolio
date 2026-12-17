@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
-import { Reveal, Tags, TitleStack } from './ui.jsx';
+import { OrgBadge, Reveal, Tags, TitleStack } from './ui.jsx';
 import { projects, clientProjects } from '../data/projects.js';
 import { profile, experience, education, skills } from '../data/profile.js';
 
@@ -92,7 +92,8 @@ export function ExperienceSection() {
         <div className="timeline">
           {experience.map((j) => (
             <Reveal className="job" key={j.company}>
-              <div>
+              <div className="job-side">
+                <OrgBadge name={j.company} logo={j.logo} />
                 <div className="when">{j.period}</div>
                 <div className="kicker" style={{ marginTop: 6 }}>{j.type}</div>
               </div>

@@ -216,3 +216,13 @@ export function usePageMeta(title, description) {
     if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }
+
+/* Company badge for experience cards: a real logo when one is supplied, otherwise initials (not an official logo). */
+export function OrgBadge({ name, logo, icon }) {
+  const initials = name.replace(/\b(PLC|Ltd|Inc)\b/g, '').match(/[A-Z]/g)?.slice(0, 2).join('') || name.slice(0, 2).toUpperCase();
+  return (
+    <span className="org-badge" aria-hidden="true">
+      {logo ? <img src={logo} alt="" width="56" height="56" /> : icon ? icon : initials}
+    </span>
+  );
+}
