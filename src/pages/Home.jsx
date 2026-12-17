@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { ExternalLink, TitleStack, usePageMeta } from '../components/ui.jsx';
+import { usePageMeta } from '../components/ui.jsx';
 import { AboutSection, EducationSection, ExperienceSection, SkillsSection, ProjectsSection } from '../components/sections.jsx';
 import { profile } from '../data/profile.js';
 
@@ -47,23 +47,36 @@ function Hero() {
 export default function Home() {
   usePageMeta(null, 'Riham Awol, Full-Stack Software Developer building web applications, mobile apps and backend systems with React, Next.js, Node.js and PostgreSQL.');
   return (
-    <>
+    <div className="home-bento">
       <Hero />
       <AboutSection />
       <EducationSection />
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
-      <section className="section cta">
+      <section className="section bento-sec" aria-labelledby="cta-title">
         <div className="wrap">
-          <TitleStack script="Let’s work" center>Together</TitleStack>
-          <p className="lead" style={{ marginTop: 18 }}>Open to remote full-stack, frontend, backend and mobile roles, and to freelance or contract projects.</p>
-          <div className="btn-row">
-            <Link className="btn blue" to="/contact">Start a conversation <Icon name="arrow" size={16} /></Link>
-            <a className="btn outline" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
+          <div className="bcard dark-card cta-card">
+            <div>
+              <h2 className="display lg" id="cta-title">Let’s work together</h2>
+              <p className="hand light">Let’s build something real <span aria-hidden="true">♡</span></p>
+              <ul className="check-list">
+                <li>Full-stack web applications and SaaS platforms</li>
+                <li>Flutter apps, Android apps and installable PWAs</li>
+                <li>REST APIs, databases and admin dashboards</li>
+                <li>Remote full-time, contract and freelance work</li>
+              </ul>
+              <div className="btn-row" style={{ marginTop: 26 }}>
+                <Link className="btn blue" to="/contact">Start a conversation <Icon name="arrow" size={16} /></Link>
+                <a className="btn outline" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
+              </div>
+            </div>
+            <figure className="cta-phone" aria-hidden="true">
+              <div className="phone"><img src="./img/5c/app-explore.webp" alt="" width="585" height="1266" loading="lazy" /></div>
+            </figure>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -9,6 +9,15 @@ import { profile, experience, education, skills } from '../data/profile.js';
 
 const liveCount = projects.filter((p) => p.liveUrl).length;
 
+const WHAT_I_DO = [
+  ['layers', 'Full-stack web applications'],
+  ['phone', 'Mobile apps: Flutter, Android TWA & PWAs'],
+  ['code', 'REST APIs & backend systems'],
+  ['db', 'Database design: PostgreSQL, MySQL, MongoDB'],
+  ['shield', 'Authentication & role-based access'],
+  ['check', 'Testing & deployment'],
+];
+
 export function AboutSection({ more = true }) {
   const stats = [
     [projects.length, 'Projects built'],
@@ -16,14 +25,31 @@ export function AboutSection({ more = true }) {
     [liveCount, 'Live applications'],
   ];
   return (
-    <section className="section dark who" id="about" aria-labelledby="about-title">
-      <div className="wrap who-grid">
-        <Reveal>
-          <TitleStack script="About" id="about-title">Who am I</TitleStack>
-          {profile.intro.slice(0, 2).map((p) => <p key={p} className="who-text">{p}</p>)}
+    <section className="section bento-sec" id="about" aria-labelledby="about-title">
+      <div className="wrap bento">
+        <Reveal className="bcard who-card">
+          <div className="who-copy">
+            <h2 className="display md" id="about-title">Who am I</h2>
+            {profile.intro.slice(0, 2).map((p) => <p key={p}>{p}</p>)}
+            <p className="hand">Clean code. Real products. <span aria-hidden="true">♡</span></p>
+          </div>
+          <figure className="polaroid">
+            <img src={profile.photo} alt="Portrait of Riham Awol" width="600" height="600" loading="lazy" />
+          </figure>
           <div className="stat-row">
             {stats.map(([n, l]) => <div className="stat-box" key={l}><b>{n}</b><small>{l}</small></div>)}
           </div>
+          <div className="btn-row">
+            <a className="btn" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
+            {more && <Link className="btn outline" to="/about">More about me <Icon name="arrow" size={15} /></Link>}
+          </div>
+        </Reveal>
+        <Reveal className="bcard qual-card">
+          <h2 className="display md">What I do</h2>
+          <ul className="qual-list">
+            {WHAT_I_DO.map(([ic, t]) => <li key={t}><span className="qi"><Icon name={ic} size={18} /></span>{t}</li>)}
+          </ul>
+          <p className="kicker" style={{ margin: '22px 0 10px' }}>Paid client work</p>
           <div className="logo-strip" aria-label="Paid client projects">
             {clientProjects.map((p) => (
               <Link key={p.slug} to={`/projects/${p.slug}`} className="logo-chip">
@@ -32,14 +58,6 @@ export function AboutSection({ more = true }) {
               </Link>
             ))}
           </div>
-          <div className="btn-row" style={{ marginTop: 26 }}>
-            <a className="btn blue" href={profile.cv} download>Download CV <Icon name="download" size={16} /></a>
-            {more && <Link className="btn outline" to="/about">More about me <Icon name="arrow" size={15} /></Link>}
-          </div>
-        </Reveal>
-        <Reveal className="who-photo">
-          <img src={profile.photo} alt="Portrait of Riham Awol" width="600" height="600" loading="lazy" />
-          <span className="script">get to know me</span>
         </Reveal>
       </div>
     </section>

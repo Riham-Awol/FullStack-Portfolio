@@ -824,3 +824,142 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 .app-row figure { scroll-snap-align: start; flex: none; }
 @media (max-width: 520px) { .app-facts dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .cv h2, .cv-title { color: var(--ink); }
+
+/* =====================================================================
+   Neutral editorial theme: warm beige page, charcoal type, dusty-rose
+   accents, rounded "bento" panels, handwritten notes. Overrides above.
+   ===================================================================== */
+:root {
+  --ink: #2b2522;
+  --ink-2: #3a332f;
+  --bg: #ebe3da;
+  --paper: #f6f1ec;
+  --paper-2: #efe7df;
+  --card: #fbf8f5;
+  --pink: #e6cfc7;
+  --pink-2: #2b2522;
+  --pink-soft: #f3e6e1;
+  --blue: #7a5046;
+  --blue-soft: #f3e6e1;
+  --lav: #e6cfc7;
+  --lav-soft: #f3e6e1;
+  --gray-ink: #6b625c;
+  --line: #e0d6cc;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+}
+body { background: var(--paper); color: var(--ink); }
+.header { background: rgba(239, 231, 223, .92); }
+.hand { font-family: var(--hand); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; color: var(--ink); margin: 14px 0 0; transform: rotate(-3deg); transform-origin: left; }
+.hand.light { color: var(--pink); }
+
+/* Headlines: charcoal display with the script word in front, as in an editorial cover */
+.title-stack .display, .title-stack > span:not(.script) { color: var(--ink); }
+.title-stack .script { color: var(--ink); margin-bottom: -.2em; }
+.dark .title-stack .display, .dark .title-stack > span:not(.script) { color: var(--paper); }
+.dark .script { color: var(--pink); }
+
+/* Soft buttons and pills */
+.btn { border-width: 1.5px; }
+.btn.blue { background: var(--pink); color: var(--ink); border-color: var(--pink); }
+.btn.blue:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dark .btn.blue { border-color: var(--pink); }
+.pill { background: var(--card); color: var(--blue); border: 1px solid var(--line); }
+.pill.paid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.link-arrow { border-bottom-color: var(--pink); }
+
+/* Hero on a beige band */
+.hero { background: var(--paper-2); }
+.hero-title .display { color: var(--ink); letter-spacing: -.01em; }
+.hero-title .script { color: var(--ink); }
+.hero-photo .arch { box-shadow: 0 24px 40px -18px rgba(43, 37, 34, .45); border: 0; border-radius: 999px 999px 18px 18px; }
+.hero-photo .arch, .arch { background: linear-gradient(180deg, #f3e6e1, #d9c3b8); }
+.hero-photo .name-tag { background: var(--ink); color: var(--paper); border: 0; }
+
+/* Home: every section becomes a rounded panel on the beige page */
+.home-bento { background: var(--bg); padding-bottom: 32px; }
+.home-bento > .hero { background: var(--bg); }
+.home-bento > .section { padding: 14px 0; background: transparent; }
+.home-bento > .section > .wrap:not(.bento) { background: var(--paper); border-radius: 22px; padding: clamp(28px, 4.5vw, 56px); }
+.home-bento > .section.dark > .wrap { background: var(--ink); }
+.home-bento > .section.alt > .wrap { background: var(--paper-2); }
+.home-bento > .bento-sec > .wrap:not(.bento) { background: transparent; padding: 0; }
+
+.bento { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+.bcard { background: var(--paper); border-radius: 22px; padding: clamp(26px, 4vw, 48px); position: relative; }
+.dark-card { background: var(--ink); color: var(--paper); }
+.dark-card .display { color: var(--paper); }
+.dark-card p { color: #d9d0c9; }
+
+/* Who am I: text with a tilted polaroid and a handwritten line */
+.who-card { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 30%, 230px); gap: 8px 28px; align-items: start; }
+.who-copy p { font-size: 15.5px; margin: 10px 0 0; }
+.who-copy .display { margin-bottom: 8px; }
+.polaroid { margin: 8px 0 0; background: #fff; padding: 10px 10px 34px; box-shadow: 0 18px 30px -16px rgba(43, 37, 34, .5); transform: rotate(4deg); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #eee; }
+.who-card .stat-row, .who-card .btn-row { grid-column: 1 / -1; }
+.who-card .stat-row { margin: 18px 0 4px; max-width: none; }
+.stat-box { background: var(--pink); border: 0; border-radius: 10px; }
+.stat-box small { color: var(--ink-2); }
+
+/* What I do: list of soft pills with icons */
+.qual-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.qual-list li { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 999px; padding: 9px 18px 9px 10px; font-weight: 600; font-size: 14.5px; box-shadow: 0 1px 0 var(--line); }
+.qi { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pink-soft); color: var(--ink); flex: none; }
+.logo-strip { background: var(--card); }
+.logo-chip { border-color: var(--line); }
+
+/* Cards: soft instead of heavy outlines */
+.job, .edu-card { border: 0; box-shadow: none; background: var(--card); border-radius: 16px; }
+.job .co, .edu-card .co { color: var(--blue); }
+.panel { border: 0; border-radius: 14px; background: var(--card); }
+.panel-head { background: var(--pink); color: var(--ink); border-bottom: 0; }
+.dark .panel { background: var(--ink-2); }
+.dark .tag { background: #3f3733; border-color: #4a413c; color: #e8e0da; }
+
+/* Project tiles: photo-grid style with small caps captions */
+.tile { border: 0; border-radius: 16px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.tile:hover { box-shadow: 0 18px 30px -18px rgba(43, 37, 34, .45); }
+.tile-shot { background: var(--paper-2); padding: 12px 12px 0; }
+.tile-shot img { border: 0; border-radius: 10px 10px 0 0; box-shadow: 0 6px 16px -10px rgba(43, 37, 34, .5); }
+.tile-band { background: var(--pink-soft); border: 0; color: var(--ink); letter-spacing: .1em; }
+.tile-body h3 { font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+.filterbar { border: 0; background: var(--card); }
+.filterbar button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+/* Results and stat boxes elsewhere */
+.result-bar div, .result-bar div + div { background: var(--pink); border: 0; border-radius: 10px; }
+.result-bar b { color: var(--ink); }
+
+/* Closing panel: dark card with a check list and a phone */
+.cta-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; overflow: hidden; }
+.check-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.check-list li { position: relative; padding-left: 30px; color: var(--paper); font-weight: 600; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--pink); font-weight: 800; }
+.cta-phone { margin: 0; transform: rotate(6deg); }
+.cta-phone .phone { width: 200px; }
+.cta-card .btn.outline { color: var(--paper); border-color: var(--paper); }
+.cta-card .btn.outline:hover { background: var(--paper); color: var(--ink); }
+
+/* Mobile page facts on the new palette */
+.app-facts { border: 0; background: var(--card); }
+.app-labels { background: var(--pink-soft); border-bottom: 0; }
+.pill.sm-pill { background: var(--card); border-color: var(--line); }
+.glance-scroll { border: 0; }
+.glance thead th { background: var(--ink); }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .who-card { grid-template-columns: minmax(0, 1fr) 120px; }
+  .who-copy .display { font-size: 38px; }
+  .polaroid { padding: 6px 6px 22px; }
+  .cta-card { grid-template-columns: minmax(0, 1fr); }
+  .cta-phone { display: none; }
+  .home-bento > .section > .wrap:not(.bento) { width: calc(100% - 24px); }
+  .bento { width: calc(100% - 24px); }
+}
+.title-stack .script { margin-bottom: -.14em; text-shadow: 2px 2px 0 var(--halo, var(--paper)), -2px -2px 0 var(--halo, var(--paper)), 2px -2px 0 var(--halo, var(--paper)), -2px 2px 0 var(--halo, var(--paper)); }
+.hero-title .script { margin-bottom: -.3em; text-shadow: 3px 3px 0 var(--bg), -3px -3px 0 var(--bg), 3px -3px 0 var(--bg), -3px 3px 0 var(--bg); }
+.section.alt { --halo: var(--paper-2); }
+.dark .title-stack .script, .dark-card .script { text-shadow: none; }
