@@ -18,6 +18,7 @@ export const FILTERS = [
 export const projects = [
   {
     slug: 'taskflow',
+    tablet: './img/tablet/taskflow.webp',
     name: 'TaskFlow',
     script: 'Multi-tenant',
     display: 'SaaS Platform',
@@ -118,6 +119,7 @@ export const projects = [
   },
   {
     slug: 'bevsupply',
+    tablet: './img/tablet/bevsupply.webp',
     name: 'BevSupply',
     script: 'Wholesale',
     display: 'B2B E-Commerce',
@@ -211,6 +213,7 @@ export const projects = [
   },
   {
     slug: 'brandai',
+    tablet: './img/tablet/brandai.webp',
     name: 'Brand AI',
     script: 'Generative',
     display: 'AI Marketing Platform',
@@ -298,6 +301,7 @@ export const projects = [
   },
   {
     slug: 'cinevault',
+    tablet: './img/tablet/cinevault.webp',
     name: 'CineVault',
     script: 'Discovery',
     display: 'Movie & TV Hub',
@@ -386,6 +390,7 @@ export const projects = [
   },
   {
     slug: 'her-solution',
+    tablet: './img/tablet/her-solution.webp',
     name: 'Her Solution',
     script: 'Safety-first',
     display: 'Support PWA',
@@ -469,6 +474,7 @@ export const projects = [
   },
   {
     slug: 'paysure',
+    tablet: './img/tablet/paysure.webp',
     name: 'PaySure',
     script: 'Fintech',
     display: 'Verification SaaS',
@@ -555,6 +561,7 @@ export const projects = [
   },
   {
     slug: 'yora-beauty',
+    tablet: './img/tablet/yora-beauty.webp',
     name: 'Yora Beauty',
     script: 'Booking',
     display: 'Beauty Marketplace',
@@ -649,6 +656,7 @@ export const projects = [
 // ---- Paid client projects ----
 const fiveC = {
   slug: '5c-mentorship',
+  tablet: './img/tablet/5c-mentorship.webp',
   logo: './img/logos/5c-mentorship.png',
   name: '5C Mentorship',
   script: 'Learn & earn',
@@ -730,6 +738,7 @@ const fiveC = {
 
 const mawaddah = {
   slug: 'mawaddah',
+  tablet: './img/tablet/mawaddah.webp',
   logo: './img/logos/mawaddah.png',
   name: 'Mawaddah',
   script: 'Two families',
@@ -801,6 +810,7 @@ const mawaddah = {
 
 const afur = {
   slug: 'afur',
+  tablet: './img/tablet/afur.webp',
   logo: './img/logos/afur.svg',
   name: 'AFUR Management System',
   script: 'Point of sale',
@@ -866,6 +876,7 @@ const afur = {
 // ---- Independent projects ----
 const xer = {
   slug: 'xer-store',
+  tablet: './img/tablet/xer-store.webp',
   name: 'Xer Store',
   script: 'Many stores',
   display: 'Marketplace',
@@ -917,6 +928,7 @@ const xer = {
 
 const erp = {
   slug: 'aifa-erp',
+  tablet: './img/tablet/aifa-erp.webp',
   name: 'Aifa Foods ERP',
   script: 'Farm to shelf',
   display: 'ERP',
@@ -971,6 +983,7 @@ const erp = {
 
 const ancharo = {
   slug: 'rebuild-ancharo',
+  tablet: './img/tablet/rebuild-ancharo.webp',
   name: 'Rebuild Ancharo',
   script: 'Our city',
   display: 'Ancharo',

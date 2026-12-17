@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/great-vibes/latin-400.css';
 import '@fontsource/inter/latin-400.css';
@@ -12,7 +12,7 @@ import '@fontsource/jetbrains-mono/latin-600.css';
 import './styles/global.css';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import Work from './pages/Work.jsx';
+import Projects from './pages/Projects.jsx';
 import Web from './pages/Web.jsx';
 import Mobile from './pages/Mobile.jsx';
 import Project from './pages/Project.jsx';
@@ -29,7 +29,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="cv" element={<Cv />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="work" element={<Work />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="work" element={<Navigate to="/projects" replace />} />
           <Route path="web" element={<Web />} />
           <Route path="mobile" element={<Mobile />} />
           <Route path="projects/:slug" element={<Project />} />

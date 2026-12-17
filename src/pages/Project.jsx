@@ -1,8 +1,21 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Browser, Showcase, Diagram, ExternalLink, Phone, ResultBar, Steps, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
 import { projects, getProject } from '../data/projects.js';
 import NotFound from './NotFound.jsx';
+
+/* Goes back to wherever the visitor came from (home or the projects list); direct visits fall back to /projects. */
+function BackButton() {
+  const navigate = useNavigate();
+  const { key } = useLocation();
+  const back = () => (key !== 'default' && window.history.length > 1 ? navigate(-1) : navigate('/projects'));
+  return (
+    <button type="button" className="back-btn" onClick={back}>
+      <span className="back-ic" aria-hidden="true"><Icon name="arrow" size={15} /></span>
+      Back to projects
+    </button>
+  );
+}
 
 const SECTIONS = [
   ['overview', 'Overview'], ['problem', 'Problem'], ['solution', 'Solution'], ['users', 'Target users'],
@@ -39,7 +52,8 @@ export default function Project() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <p className="crumbs"><Link to="/">Home</Link> / <Link to="/work">Work</Link> / {p.name}</p>
+          <BackButton />
+          <p className="crumbs"><Link to="/">Home</Link> / <Link to="/projects">Projects</Link> / {p.name}</p>
           <div className="cs-hero">
             <div>
               <div className="cs-badges">
@@ -124,7 +138,7 @@ export default function Project() {
           {has.lessons && <S id="lessons" n={++n} title="Lessons learned"><ul className="ticks">{p.lessons.map((l) => <li key={l}>{l}</li>)}</ul></S>}
 
           <div className="next-proj">
-            <Link to="/work" className="link-arrow">← All projects</Link>
+            <Link to="/projects" className="link-arrow">← All projects</Link>
             <Link to={`/projects/${next.slug}`} aria-label={`Next case study: ${next.name}`}>
               <span className="kicker">Next case study</span>
               <span className="display md" style={{ display: 'block' }}>{next.name} <Icon name="arrow" size={28} /></span>

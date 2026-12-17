@@ -9,7 +9,7 @@ A React + Vite portfolio for web and mobile application development. It is separ
 | Route | Content |
 |---|---|
 | `#/` | Hero, intro, what I build, 4 featured case studies, engineering snapshot, toolkit, process, additional projects |
-| `#/work` | All projects with category and technology filters (shareable through `?filter=` and `?tech=`) |
+| `#/projects` | All projects as tablet-screenshot tiles with filters; `#/work` redirects here |
 | `#/web` | Web applications |
 | `#/mobile` | Mawaddah (mobile-first), 5C Mentorship (Flutter iOS/Android), installable apps (Android TWA, PWA), responsive web |
 | `#/projects/:slug` | 14-section case study for each project (architecture diagram, security, decisions, screenshots) |
@@ -46,11 +46,11 @@ npm run dev
 3. The **Deploy to GitHub Pages** workflow runs on every push to `main`. You can also start it from the **Actions** tab with **Run workflow**.
 4. When it finishes, the site is at `https://riham-awol.github.io/FullStack-Portfolio/`.
 
-The build uses a relative base (`base: './'`) and hash routing (`#/work`), so it works under any repository name and every page survives a refresh. No `404.html` trick is needed.
+The build uses a relative base (`base: './'`) and hash routing (`#/projects`), so it works under any repository name and every page survives a refresh. No `404.html` trick is needed.
 
 ## Update the site
 
-- **Projects:** edit `src/data/projects.js`. Add screenshots to `public/img/<project>/` as `.webp`. Set `client: true` and `clientName` on paid client work: it gets the "Paid client project" badge and the *Paid client work* filter. Desktop + phone mockups live in `public/img/responsive/`.
+- **Projects:** edit `src/data/projects.js`. Add screenshots to `public/img/<project>/` as `.webp`. Set `client: true` and `clientName` on paid client work: it gets the "Paid client project" badge and the *Paid client work* filter. Desktop + phone mockups live in `public/img/responsive/`; the 3:4 tablet screenshot for each project tile lives in `public/img/tablet/<slug>.webp` (field `tablet`).
 - **Profile, experience, skills:** edit `src/data/profile.js`.
 - **CV:** after changing the data, run:
 

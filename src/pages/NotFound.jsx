@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="wrap">
         <TitleStack script="Oops" as="h1" size="xl" center>404</TitleStack>
         <p className="lead">That page doesn’t exist. It may have moved.</p>
-        <div className="btn-row"><Link className="btn" to="/">Back home</Link><Link className="btn outline" to="/work">See projects</Link></div>
+        <div className="btn-row"><Link className="btn" to="/">Back home</Link><Link className="btn outline" to="/projects">See projects</Link></div>
       </div>
     </section>
   );

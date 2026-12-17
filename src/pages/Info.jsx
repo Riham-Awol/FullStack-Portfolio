@@ -66,7 +66,7 @@ export function Skills() {
       <section className="section cta">
         <div className="wrap">
           <p className="lead">See these skills in context: each case study lists the exact stack and why it was chosen.</p>
-          <div className="btn-row"><Link className="btn" to="/work">Explore projects <Icon name="arrow" size={16} /></Link></div>
+          <div className="btn-row"><Link className="btn" to="/projects">Explore projects <Icon name="arrow" size={16} /></Link></div>
         </div>
       </section>
     </>
@@ -120,7 +120,7 @@ export function Experience() {
             <div>
               <h3>Full-stack & mobile products</h3>
               <p style={{ marginTop: 6 }}>I designed and built {projects.length - clientProjects.length} applications of my own end to end: SaaS platforms, e-commerce, AI tools, a fintech verification system, a marketplace, an ERP and a community website.</p>
-              <Link className="link-arrow" to="/work">View projects →</Link>
+              <Link className="link-arrow" to="/projects">View projects →</Link>
             </div>
           </div>
 

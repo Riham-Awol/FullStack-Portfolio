@@ -5,7 +5,7 @@ import { LightboxProvider } from './ui.jsx';
 import { profile } from '../data/profile.js';
 
 const NAV = [
-  ['/work', 'Work'],
+  ['/projects', 'Projects'],
   ['/web', 'Web Apps'],
   ['/mobile', 'Mobile'],
   ['/skills', 'Skills'],
@@ -69,7 +69,7 @@ function Footer() {
           <div>
             <h3>Work</h3>
             <ul>
-              <li><Link to="/work">All projects</Link></li>
+              <li><Link to="/projects">All projects</Link></li>
               <li><Link to="/web">Web applications</Link></li>
               <li><Link to="/mobile">Mobile applications</Link></li>
               <li><Link to="/projects/taskflow">TaskFlow case study</Link></li>
