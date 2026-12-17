@@ -326,7 +326,10 @@ function AllWork() {
           {list.map((p) => (
             <figure key={p.slug}>
               <Link to={`/projects/${p.slug}`} className="shot" aria-label={`${p.name} case study`}><img src={p.showcase || p.cover} alt="" loading="lazy" /></Link>
-              <p className="client">{p.name}{p.client && <span className="paid-dot">Paid</span>}</p>
+              <p className={`client ${p.logo ? 'with-logo' : ''}`}>
+                {p.logo && <img className="proj-logo sm" src={p.logo} alt={`${p.clientName || p.name} logo`} width="26" height="26" loading="lazy" />}
+                <span>{p.name}{p.client && <span className="paid-dot">Paid</span>}</span>
+              </p>
               <p className="client-sub">{p.category}</p>
               <div className="links">
                 <Link to={`/projects/${p.slug}`}>Case study →</Link>

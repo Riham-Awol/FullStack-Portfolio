@@ -158,7 +158,10 @@ export function ProjectCard({ p }) {
       </Link>
       <div className="card-body">
         <div className="kicker">{p.category}</div>
-        <h3><Link to={`/projects/${p.slug}`}>{p.name}</Link></h3>
+        <h3 className={p.logo ? 'with-logo' : ''}>
+          {p.logo && <img className="proj-logo" src={p.logo} alt={`${p.clientName || p.name} logo`} width="36" height="36" loading="lazy" />}
+          <Link to={`/projects/${p.slug}`}>{p.name}</Link>
+        </h3>
         <StatusDot status={p.status.split(':')[0]} />
         {p.client && <span className="pill paid sm">Paid client project{p.clientName !== p.name ? ` · ${p.clientName}` : ""}</span>}
         <p>{p.summary}</p>

@@ -678,3 +678,7 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 .client-list li { display: flex; align-items: center; gap: 14px; }
 .client-list .client-logo { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); padding: 3px; }
 .client-list small { display: block; color: var(--gray-ink); font-size: 13.5px; margin-top: 2px; }
+/* Client logos on project cards */
+.with-logo { display: flex; align-items: center; gap: 10px; }
+.proj-logo { width: 36px; height: 36px; flex: none; object-fit: contain; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); padding: 2px; }
+.proj-logo.sm { width: 26px; height: 26px; border-radius: 7px; padding: 1px; }
