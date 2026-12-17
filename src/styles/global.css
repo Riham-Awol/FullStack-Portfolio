@@ -1013,3 +1013,32 @@ body { background: var(--paper); color: var(--ink); }
   .job-side .org-badge { grid-row: span 3; margin: 0; }
 }
 .about-grid { align-items: start; } .about-grid > .portrait { position: sticky; top: 96px; } @media (max-width: 1000px) { .about-grid > .portrait { position: static; max-width: 340px; margin-inline: auto; } }
+
+/* ---------- Hero without portrait: buttons sit where the photo was ---------- */
+.hero-stage { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(20px, 4vw, 56px); }
+.hero-stage .hero-title { flex: 1 1 auto; min-width: 0; }
+.hero-side-top { flex: 0 0 auto; padding-bottom: clamp(6px, 2vh, 22px); }
+.hero-side-top .hero-ctas { flex-direction: column; align-items: stretch; }
+.hero-side-top .hero-ctas .btn { justify-content: center; }
+.hero-foot { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 820px) {
+  .hero-stage { flex-direction: column; align-items: center; }
+  .hero-side-top { align-items: center; padding-bottom: 0; }
+  .hero-side-top .hero-ctas { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+
+/* ---------- Nav: CV download link and active Contact button ---------- */
+.nav a.nav-cv { display: inline-flex; align-items: center; gap: 6px; }
+.nav .btn.active, .nav .btn.active:focus-visible { color: var(--pink); }
+.nav .btn.active:hover { color: var(--ink); }
+
+/* ---------- Case-study TOC: links darken as you reach each section ---------- */
+.toc a { transition: color .2s, border-color .2s; }
+.toc a.seen { color: var(--ink-2); }
+.toc a.current { color: var(--ink); font-weight: 700; border-left-color: var(--blue); }
+@media (max-width: 820px) {
+  .hero-side-top { width: 100%; }
+  .hero-side-top .hero-ctas { flex-wrap: nowrap; width: 100%; max-width: 420px; margin-inline: auto; }
+  .hero-side-top .hero-ctas .btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+  .hero-side-top .hero-ctas .btn.blue { grid-column: auto; }
+}

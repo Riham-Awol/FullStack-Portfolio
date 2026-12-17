@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { Browser, Showcase, Diagram, ExternalLink, Phone, ResultBar, Steps, Tags, TitleStack, usePageMeta } from '../components/ui.jsx';
@@ -23,6 +24,41 @@ const SECTIONS = [
   ['security', 'Auth & security'], ['challenges', 'Challenges'], ['decisions', 'Technical decisions'],
   ['screens', 'Screenshots'], ['links', 'Live app & code'], ['lessons', 'Lessons learned'],
 ];
+
+/* Sidebar that darkens each section's link once the reader reaches its title. */
+function Toc({ ids }) {
+  const [active, setActive] = useState(-1);
+  const key = ids.join(',');
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let i = -1;
+      ids.forEach((id, k) => { const el = document.getElementById(`${id}-h`); if (el && el.getBoundingClientRect().top <= 160) i = k; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = ids.length - 1;
+      setActive(i);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, [key]);
+  return (
+    <nav className="toc" aria-label="Case study sections">
+      <ol>
+        {ids.map((id, k) => (
+          <li key={id}>
+            <a href={`#${id}`} className={k < active ? 'seen' : k === active ? 'current' : ''} aria-current={k === active ? 'location' : undefined}
+              onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>
+              {SECTIONS.find(([s]) => s === id)[1]}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
 
 function S({ id, n, title, children }) {
   return (
@@ -82,9 +118,7 @@ export default function Project() {
       </header>
 
       <div className="wrap cs-layout" style={{ paddingBottom: 40 }}>
-        <nav className="toc" aria-label="Case study sections">
-          <ol>{SECTIONS.filter(([id]) => has[id]).map(([id, l]) => <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{l}</a></li>)}</ol>
-        </nav>
+        <Toc ids={SECTIONS.filter(([id]) => has[id]).map(([id]) => id)} />
         <div>
           <S id="overview" n={++n} title="Project overview">
             <p>{p.summary}</p>

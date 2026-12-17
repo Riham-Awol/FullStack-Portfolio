@@ -59,7 +59,8 @@ function Header() {
               ))}
             </div>
           </div>
-          <NavLink to="/contact" className="btn sm">Contact</NavLink>
+          <a className="nav-cv" href={profile.cv} download title="Download my CV (PDF)">CV <Icon name="download" size={14} /></a>
+        <NavLink to="/contact" className="btn sm">Contact</NavLink>
         </nav>
       </div>
     </header>
