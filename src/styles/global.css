@@ -1056,8 +1056,8 @@ body { background: var(--paper); color: var(--ink); }
 /* ---------- Decorative watercolour bow on the right of the home hero ---------- */
 .hero-v { position: relative; }
 .hero-bow { position: absolute; z-index: 0; pointer-events: none; user-select: none;
-  right: 0; top: 50%; transform: translateY(-50%) rotate(4deg);
-  height: min(74%, 620px); width: auto; max-width: 30%; object-fit: contain;
+  left: var(--bow-x, 82%); top: 50%; transform: translate(-50%, -50%) rotate(4deg);
+  height: min(86%, 720px); width: auto; max-width: var(--bow-max, 34%); object-fit: contain;
   filter: drop-shadow(0 18px 24px rgba(43, 37, 34, .12)); }
 .hero-v > *:not(.hero-bow) { position: relative; z-index: 1; }
 @media (max-width: 820px) { .hero-bow { display: none; } }

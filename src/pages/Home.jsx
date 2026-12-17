@@ -1,14 +1,41 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { usePageMeta } from '../components/ui.jsx';
 import { AboutSection, EducationSection, ExperienceSection, SkillsSection, ProjectsSection } from '../components/sections.jsx';
 import { profile } from '../data/profile.js';
 
+/* Centre the decorative bow in the empty space to the right of the headline. */
+function useBowPlacement() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const place = () => {
+      const bow = ref.current;
+      const box = bow?.parentElement;
+      const word = box?.querySelector('.hero-title .display');
+      if (!bow || !word || !word.firstChild) return;
+      const range = document.createRange();
+      range.selectNodeContents(word);
+      const textRight = range.getBoundingClientRect().right;
+      const b = box.getBoundingClientRect();
+      const space = b.right - textRight;
+      box.style.setProperty('--bow-x', `${textRight - b.left + space / 2}px`);
+      box.style.setProperty('--bow-max', `${Math.max(space - 32, 0)}px`);
+    };
+    place();
+    document.fonts?.ready.then(place);
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, []);
+  return ref;
+}
+
 function Hero() {
+  const bowRef = useBowPlacement();
   return (
     <section className="hero">
       <div className="wrap hero-v">
-        <img className="hero-bow" src="./img/decor/bow.webp" alt="" aria-hidden="true" width="520" height="763" />
+        <img ref={bowRef} className="hero-bow" src="./img/decor/bow.webp" alt="" aria-hidden="true" width="520" height="763" />
         <div className="hero-top">
           <p className="eyebrow">Portfolio · {profile.location.split(' · ')[0]}</p>
         </div>
