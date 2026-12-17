@@ -16,22 +16,22 @@ function Hero() {
             <span className="script">Riham Awol</span>
             <span className="display">Full-Stack</span>
           </h1>
-          <div className="hero-side hero-side-top">
-            <div className="hero-ctas">
-              <Link className="btn blue" to="/projects">View my work <Icon name="arrow" size={16} /></Link>
-              <Link className="btn outline" to="/contact">Contact me <Icon name="mail" size={16} /></Link>
-            </div>
-            <div className="socials">
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><Icon name="github" /></a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><Icon name="linkedin" /></a>
-              <a href={`mailto:${profile.email}`} aria-label="Send an email"><Icon name="mail" /></a>
-            </div>
-          </div>
         </div>
         <div className="hero-foot">
           <div>
             <p className="role-line">Software Developer · Web &amp; Mobile Applications</p>
             <p className="lead">{profile.hero}</p>
+            <div className="hero-actions">
+              <div className="hero-ctas">
+                <Link className="btn blue" to="/projects">View my work <Icon name="arrow" size={16} /></Link>
+                <Link className="btn outline" to="/contact">Contact me <Icon name="mail" size={16} /></Link>
+              </div>
+              <div className="socials">
+                <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><Icon name="github" /></a>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><Icon name="linkedin" /></a>
+                <a href={`mailto:${profile.email}`} aria-label="Send an email"><Icon name="mail" /></a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
