@@ -649,6 +649,7 @@ export const projects = [
 // ---- Paid client projects ----
 const fiveC = {
   slug: '5c-mentorship',
+  logo: './img/logos/5c-mentorship.png',
   name: '5C Mentorship',
   script: 'Learn & earn',
   display: 'Mentorship',
@@ -729,6 +730,7 @@ const fiveC = {
 
 const mawaddah = {
   slug: 'mawaddah',
+  logo: './img/logos/mawaddah.png',
   name: 'Mawaddah',
   script: 'Two families',
   display: 'Matrimonial',
@@ -799,6 +801,7 @@ const mawaddah = {
 
 const afur = {
   slug: 'afur',
+  logo: './img/logos/afur.svg',
   name: 'AFUR Management System',
   script: 'Point of sale',
   display: 'AFUR',

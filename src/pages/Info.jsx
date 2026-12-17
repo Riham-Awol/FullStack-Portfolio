@@ -103,8 +103,13 @@ export function Experience() {
             <div><div className="when">Freelance</div><div className="kicker" style={{ marginTop: 6 }}>Paid client work</div></div>
             <div>
               <h3>Web & mobile products for clients</h3>
-              <ul className="ticks" style={{ marginTop: 10 }}>
-                {clientProjects.map((p) => <li key={p.slug}><Link to={`/projects/${p.slug}`}><b>{p.name}</b></Link>{p.clientName !== p.name && ` (${p.clientName})`}: {p.category}</li>)}
+              <ul className="client-list">
+                {clientProjects.map((p) => (
+                  <li key={p.slug}>
+                    <img className="client-logo" src={p.logo} alt={`${p.clientName} logo`} width="44" height="44" loading="lazy" />
+                    <span><Link to={`/projects/${p.slug}`}><b>{p.name}</b></Link>{p.clientName !== p.name && ` (${p.clientName})`}<small>{p.category}</small></span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

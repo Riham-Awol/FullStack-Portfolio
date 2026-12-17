@@ -674,3 +674,7 @@ figcaption { font-size: 13px; color: var(--gray-ink); margin-top: 8px; }
 .pill.paid.sm { display: inline-block; font-size: 10.5px; padding: 3px 10px; margin: 6px 0 0; }
 .paid-dot { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 10px; letter-spacing: .08em; vertical-align: 1px; }
 .gallery .shot { display: block; }
+.client-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.client-list li { display: flex; align-items: center; gap: 14px; }
+.client-list .client-logo { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); padding: 3px; }
+.client-list small { display: block; color: var(--gray-ink); font-size: 13.5px; margin-top: 2px; }
