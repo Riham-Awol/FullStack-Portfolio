@@ -42,8 +42,11 @@ export default function Project() {
           <p className="crumbs"><Link to="/">Home</Link> / <Link to="/work">Work</Link> / {p.name}</p>
           <div className="cs-hero">
             <div>
-              <span className="pill">Case study {String(idx + 1).padStart(2, '0')}</span>
-              {p.client && <span className="pill paid" style={{ marginLeft: 8 }}>Paid client project</span>}
+              <div className="cs-badges">
+                {p.logo && <img className="proj-logo lg" src={p.logo} alt={`${p.clientName || p.name} logo`} width="56" height="56" />}
+                <span className="pill">Case study {String(idx + 1).padStart(2, '0')}</span>
+                {p.client && <span className="pill paid">Paid client project</span>}
+              </div>
               <h1 className="title-stack" style={{ marginTop: 18 }}><span className="script">{p.script}</span><span className="display lg">{p.name}</span></h1>
               <p className="lead" style={{ marginTop: 18 }}>{p.summary}</p>
               <dl className="cs-meta">
